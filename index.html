@@ -1,0 +1,3704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTU Révision Complète — ENIAD Berkane</title>
+  <style>
+    :root {
+      --navy: #0f1e5a;
+      --navy-light: #1e3282;
+      --orange: #f28c28;
+      --orange-hover: #d97616;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #5a657d;
+      --border: #dfe5f0;
+      --green: #16a34a;
+      --green-bg: #ecfdf3;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --blue-bg: #eef4ff;
+      --shadow: 0 8px 24px rgba(15, 30, 90, 0.08);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --navy: #1d2d6b;
+      --navy-light: #2b4096;
+      --bg: #0b1120;
+      --card: #131c31;
+      --text: #eef2ff;
+      --muted: #9aa7c4;
+      --border: #253354;
+      --green-bg: rgba(22, 163, 74, 0.16);
+      --red-bg: rgba(220, 38, 38, 0.16);
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f1e5a 0%, #1d3285 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--orange);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 { font-size: 1.08rem; font-weight: 700; }
+    .brand p { font-size: 0.78rem; opacity: 0.86; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .icon-btn.accent { background: var(--orange); border-color: var(--orange); }
+    .icon-btn.accent:hover { background: var(--orange-hover); }
+
+    main {
+      max-width: 1000px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero { text-align: center; padding: 26px 20px; }
+    .hero h2 { font-size: 1.55rem; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 720px; margin: 0 auto 18px; font-size: 0.95rem; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 10px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 1.38rem; font-weight: 800; color: var(--orange); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .section-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      background: var(--card);
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .mode-card:hover { transform: translateY(-2px); border-color: var(--orange); box-shadow: var(--shadow); }
+    .mode-card.highlight {
+      border-color: rgba(242, 140, 40, 0.55);
+      background: linear-gradient(180deg, rgba(242, 140, 40, 0.06) 0%, var(--card) 100%);
+    }
+    .mode-card .mode-icon { font-size: 1.55rem; margin-bottom: 7px; display: block; }
+    .mode-card h3 { font-size: 0.96rem; margin-bottom: 4px; }
+    .mode-card p { font-size: 0.82rem; color: var(--muted); }
+
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 10px;
+    }
+
+    .session-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.89rem;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+
+    .session-btn:hover { border-color: var(--orange); }
+
+    .pill {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--green); }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(242, 140, 40, 0.14);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .timer-box {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--orange);
+      background: rgba(242, 140, 40, 0.12);
+      padding: 5px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), #ffb347);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text { font-size: 1.13rem; font-weight: 700; margin-bottom: 18px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--orange); background: rgba(242, 140, 40, 0.05); }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .option-btn.selected { border-color: var(--navy-light); background: rgba(30, 50, 130, 0.08); }
+    .option-btn.correct { border-color: var(--green); background: var(--green-bg); }
+    .option-btn.correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .option-btn.wrong { border-color: var(--red); background: var(--red-bg); }
+    .option-btn.wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-radius: 12px;
+      border-left: 5px solid var(--green);
+      background: var(--green-bg);
+      font-size: 0.92rem;
+    }
+    .feedback-box.wrong { border-left-color: var(--red); background: var(--red-bg); }
+    .feedback-title { font-weight: 800; margin-bottom: 4px; }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 17px;
+      border-radius: 11px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.89rem;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s, border-color 0.2s;
+    }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--orange); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .score-circle {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid var(--orange);
+      background: var(--bg);
+    }
+    .score-circle .big { font-size: 1.85rem; font-weight: 800; }
+    .score-circle .small { font-size: 0.8rem; color: var(--muted); }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+    .review-item.ok { border-left: 5px solid var(--green); }
+    .review-item.ko { border-left: 5px solid var(--red); }
+    .review-q { font-weight: 700; margin-bottom: 6px; font-size: 0.94rem; }
+    .review-meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    /* --- SITUATIONS & MINDMAP SHARED --- */
+    .sit-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .sit-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .sit-tab:hover { border-color: var(--orange); }
+    .sit-tab.active { border-color: var(--orange); background: rgba(242, 140, 40, 0.1); }
+
+    .sit-prompt-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy-light);
+      border-radius: 12px;
+      padding: 15px 17px;
+      margin-bottom: 16px;
+    }
+    .sit-prompt-box p.sit-story { font-size: 0.98rem; font-weight: 600; margin-bottom: 8px; }
+    .sit-prompt-box p.sit-q { font-size: 0.9rem; color: var(--muted); }
+
+    .sit-timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+    .sit-timer-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .field-group { margin-bottom: 14px; }
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.89rem;
+      margin-bottom: 6px;
+    }
+    .field-label span.pts {
+      font-size: 0.77rem;
+      color: var(--orange);
+      background: rgba(242, 140, 40, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    textarea.sit-input {
+      width: 100%;
+      min-height: 76px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.91rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    textarea.sit-input:focus { outline: none; border-color: var(--orange); }
+
+    .model-box {
+      margin-top: 20px;
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--green-bg);
+    }
+    .model-box h3 { font-size: 1rem; margin-bottom: 12px; }
+
+    .model-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .model-block strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--orange);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .rubric-box {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .rubric-section-hdr {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin: 10px 0 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .rubric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      font-size: 0.89rem;
+    }
+    .rubric-row:last-of-type { border-bottom: none; }
+    .rubric-desc { display: block; font-size: 0.79rem; color: var(--muted); }
+    .rubric-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .score-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .score-chip:hover { border-color: var(--orange); }
+    .score-chip.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+    .rubric-total {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .memo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+    .memo-table th, .memo-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .memo-table th { background: var(--navy); color: #fff; }
+
+    /* --- MINDMAP WORKSPACE --- */
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .step-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.81rem;
+    }
+    .step-chip strong { color: var(--orange); display: block; font-size: 0.82rem; }
+
+    .mm-mode-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .mm-mode-btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .mm-mode-btn.active {
+      border-color: var(--orange);
+      background: rgba(242, 140, 40, 0.12);
+      color: var(--text);
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+      border-bottom: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tool-btn:hover { border-color: var(--orange); }
+    .tool-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .color-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .color-dot:hover { transform: scale(1.1); }
+    .color-dot.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--card) inset; }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 0 0 12px 12px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    canvas#mmCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      cursor: crosshair;
+      background: #ffffff;
+    }
+
+    .canvas-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .mm-text-popover {
+      position: absolute;
+      z-index: 5;
+      background: var(--card);
+      border: 2px solid var(--orange);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      max-width: 92%;
+    }
+    .mm-text-popover input {
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.86rem;
+      width: 175px;
+    }
+
+    .mm-branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mm-branch-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy-light);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.87rem;
+    }
+    .mm-branch-card .b-verb {
+      display: inline-block;
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .mm-branch-card h4 { font-size: 0.92rem; margin-bottom: 6px; }
+    .mm-branch-card ul { padding-left: 16px; color: var(--muted); font-size: 0.83rem; }
+    .mm-branch-card li { margin-bottom: 4px; }
+
+    .pitfalls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pitfall-item {
+      background: var(--red-bg);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+    }
+    .pitfall-item strong { color: var(--red); display: block; }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 10px 16px 30px;
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 16px; }
+      .hero h2 { font-size: 1.32rem; }
+      .question-text { font-size: 1.04rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-badge">MTU</div>
+        <div>
+          <h1>Révision MTU — ENIAD Berkane</h1>
+          <p>QCU (90 Q) · Situations (6 pts) · MindMap (8 pts)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="goHome()">🏠 Accueil</button>
+        <button class="icon-btn" onclick="openSituations(0)">📝 Situations</button>
+        <button class="icon-btn accent" onclick="openMindMap(0)">🧠 MindMap</button>
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙 Sombre</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="homeView">
+      <div class="card hero">
+        <h2>Tout l'examen final MTU en un seul endroit</h2>
+        <p>
+          Prépare les <strong>3 parties de l'examen final (1 h 30)</strong> :
+          <strong>90 questions QCU</strong>, <strong>6 situations à analyser (6 pts · 24 min)</strong>
+          et <strong>5 ateliers Carte Mentale / MindMap (8 pts · 32 min)</strong> avec tableau blanc interactif et grilles officielles.
+        </p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num" id="statTotal">90</div>
+            <div class="stat-label">QCU disponibles</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statMastered">0</div>
+            <div class="stat-label">QCU maîtrisées</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statErrors">0</div>
+            <div class="stat-label">Carnet d'erreurs</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statSituations">0 / 6</div>
+            <div class="stat-label">Situations (/6 pts)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statMindMaps">0 / 5</div>
+            <div class="stat-label">MindMaps (/8 pts)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🎯 Les 3 parties de l'examen + Carnet d'erreurs</span>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card" onclick="startQuiz('all', false)">
+            <span class="mode-icon">🔀</span>
+            <h3>QCU · Révision entrelacée</h3>
+            <p>90 questions mélangées (S0 à S8) avec correction et explication immédiates.</p>
+          </button>
+
+          <button class="mode-card" onclick="startQuiz('exam', true)">
+            <span class="mode-icon">⏱️</span>
+            <h3>QCU · Examen Blanc (20 Q)</h3>
+            <p>20 questions aléatoires en 15 min, note sur 20 et bilan complet à la fin.</p>
+          </button>
+
+          <button class="mode-card highlight" onclick="openSituations(0)">
+            <span class="mode-icon">📝</span>
+            <h3>Situations (6 pts)</h3>
+            <p>6 cas pratiques (24 min), rédaction guidée, corrigé modèle &amp; barème officiel.</p>
+          </button>
+
+          <button class="mode-card highlight" onclick="openMindMap(0)">
+            <span class="mode-icon">🧠</span>
+            <h3>MindMap / Carte (8 pts)</h3>
+            <p>5 sujets (32 min), tableau de dessin ou papier, notions clés &amp; grille Buzan/Fond.</p>
+          </button>
+
+          <button class="mode-card" onclick="startQuiz('errors', false)">
+            <span class="mode-icon">📓</span>
+            <h3>Carnet d'erreurs (<span id="errBtnCount">0</span>)</h3>
+            <p>Revoir uniquement les QCU ratées (principe de la boîte de Leitner).</p>
+          </button>
+        </div>
+
+        <div class="section-title">
+          <span>📚 Réviser les QCU par séance</span>
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="resetProgress()">Réinitialiser tout</button>
+        </div>
+        <div class="sessions-grid" id="sessionsGrid"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden">
+      <div class="card">
+        <div class="quiz-top">
+          <span class="badge" id="quizBadge">Séance</span>
+          <span id="quizCounter" style="font-weight:700;font-size:0.9rem;color:var(--muted);">1 / 10</span>
+          <span class="timer-box hidden" id="timerBox">15:00</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div id="feedbackText"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-secondary" onclick="goHome()">← Quitter</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Question suivante →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="resultView" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div class="score-circle">
+          <div class="big" id="scoreMain">0/20</div>
+          <div class="small" id="scorePct">0%</div>
+        </div>
+        <h2 id="resultTitle" style="margin-bottom:6px;">Bilan de la session</h2>
+        <p id="resultSub" style="color:var(--muted);margin-bottom:18px;"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="retryCurrent()">🔄 Refaire</button>
+          <button class="btn btn-secondary" onclick="startQuiz('errors', false)">📓 Réviser mes erreurs</button>
+          <button class="btn btn-secondary" onclick="goHome()">🏠 Accueil</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>📋 Détail des réponses</span></div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- SITUATIONS VIEW -->
+    <section id="situationsView" class="hidden">
+      <div class="card">
+        <div class="section-title">
+          <span>📝 Situations type examen (Notées sur 6 points · 24 min)</span>
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;" onclick="toggleMemo()">📖 Mémo Cause → Méthode (S8)</button>
+        </div>
+
+        <div id="memoPanel" class="hidden" style="margin-bottom:16px;">
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:6px;">
+            💡 À consulter <strong>après</strong> avoir essayé cours fermé : tableau de correspondance de la séance 8.
+          </p>
+          <table class="memo-table">
+            <thead>
+              <tr><th>Cause identifiée</th><th>Méthode du cours correspondante</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Je relis / je surligne</td><td>Me tester cours fermé (S2) · Questions de marge (S7)</td></tr>
+              <tr><td>Je révise tout la veille</td><td>Répartir les passages, plan J+n (S2, S6)</td></tr>
+              <tr><td>Je repousse (procrastination)</td><td>Téléphone loin, petite tâche d'abord, créneau fixe (S3)</td></tr>
+              <tr><td>Notes inutilisables / écran ouvert</td><td>Page Cornell en 3 temps, écran fermé (S4)</td></tr>
+              <tr><td>Carte mentale recopiée</td><td>Carte de mémoire en 4 temps + 2e couleur (S6)</td></tr>
+              <tr><td>L'IA fait le travail à ma place</td><td>IA examinateur en 4 blocs + vérification ✓/✗/? (S7)</td></tr>
+              <tr><td>Page web douteuse</td><td>Lecture latérale (SIFT) et comparaison au cours (S7)</td></tr>
+              <tr><td>Mon groupe relit ensemble</td><td>Réviser à plusieurs en 5 étapes, part visible, 1 h 30 max (S8)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sit-tabs" id="sitTabs"></div>
+
+        <div class="sit-timer-bar">
+          <div>
+            <span class="badge" id="sitSessionsBadge">S2 · S6 · S7</span>
+            <span style="font-size:0.84rem;color:var(--muted);margin-left:8px;">Barème : Diagnostic 2 pts · 2 Propositions 3 pts · Références 1 pt</span>
+          </div>
+          <div class="sit-timer-controls">
+            <span class="timer-box" id="sitTimerDisplay">⏱️ 24:00</span>
+            <button class="btn btn-navy" id="sitTimerToggleBtn" style="padding:7px 12px;font-size:0.82rem;" onclick="toggleSitTimer()">▶ Démarrer</button>
+            <button class="btn btn-secondary" style="padding:7px 10px;font-size:0.82rem;" onclick="resetSitTimer()">↺ 24 min</button>
+          </div>
+        </div>
+
+        <div class="sit-prompt-box">
+          <p class="sit-story" id="sitStory"></p>
+          <p class="sit-q" id="sitQuestion"></p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <label for="inpDiag">1. Diagnostic (les erreurs concrètes et leurs causes)</label>
+            <span class="pts">2 pts</span>
+          </div>
+          <textarea id="inpDiag" class="sit-input" placeholder="Ex : L'étudiant relit passivement (illusion de savoir), révise la veille sans espacer..." oninput="saveSitDraft()"></textarea>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <label for="inpProp1">2. Proposition 1 + justification par le cours</label>
+            <span class="pts">1,5 pt</span>
+          </div>
+          <textarea id="inpProp1" class="sit-input" placeholder="Décris la 1re procédure précise du cours et explique POURQUOI elle résout la cause..." oninput="saveSitDraft()"></textarea>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <label for="inpProp2">3. Proposition 2 + justification par le cours</label>
+            <span class="pts">1,5 pt</span>
+          </div>
+          <textarea id="inpProp2" class="sit-input" placeholder="Décris la 2e procédure précise du cours et explique POURQUOI elle fonctionne..." oninput="saveSitDraft()"></textarea>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <label for="inpRefs">4. Références explicites au cours (séances, études, chiffres)</label>
+            <span class="pts">1 pt</span>
+          </div>
+          <textarea id="inpRefs" class="sit-input" style="min-height:56px;" placeholder="Ex : S2, S7 · Roediger & Karpicke (2006 : 61 % vs 40 %), Bastani et al. (2025 : -17 %)..." oninput="saveSitDraft()"></textarea>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-secondary" onclick="clearSitDraft()">🗑 Effacer mon brouillon</button>
+          <button class="btn btn-primary" id="toggleModelBtn" onclick="toggleModelAnswer()">👁 Voir le corrigé modèle &amp; m'auto-évaluer</button>
+        </div>
+
+        <div id="sitModelArea" class="model-box hidden">
+          <h3>✅ Corrigé modèle (type examen MTU)</h3>
+          <div class="model-block"><strong>Diagnostic (2 pts)</strong><div id="modDiag"></div></div>
+          <div class="model-block"><strong>Proposition 1 justifiée (1,5 pt)</strong><div id="modProp1"></div></div>
+          <div class="model-block"><strong>Proposition 2 justifiée (1,5 pt)</strong><div id="modProp2"></div></div>
+          <div class="model-block"><strong>Références explicites attendues (1 pt)</strong><div id="modRefs"></div></div>
+
+          <div class="rubric-box">
+            <div style="font-weight:800;margin-bottom:6px;">🎯 Auto-évaluation sur 6 points (compare ta copie au corrigé)</div>
+            <div class="rubric-row">
+              <span><strong>Diagnostic</strong> (erreurs précises identifiées)</span>
+              <div class="rubric-btns" data-sit-key="diag">
+                <button class="score-chip" onclick="setSitRubric('diag', 0)">0 pt</button>
+                <button class="score-chip" onclick="setSitRubric('diag', 1)">1 pt</button>
+                <button class="score-chip" onclick="setSitRubric('diag', 2)">2 pts</button>
+              </div>
+            </div>
+            <div class="rubric-row">
+              <span><strong>Proposition 1</strong> (procédure juste + raison)</span>
+              <div class="rubric-btns" data-sit-key="p1">
+                <button class="score-chip" onclick="setSitRubric('p1', 0)">0 pt</button>
+                <button class="score-chip" onclick="setSitRubric('p1', 0.75)">0,75 pt</button>
+                <button class="score-chip" onclick="setSitRubric('p1', 1.5)">1,5 pt</button>
+              </div>
+            </div>
+            <div class="rubric-row">
+              <span><strong>Proposition 2</strong> (procédure juste + raison)</span>
+              <div class="rubric-btns" data-sit-key="p2">
+                <button class="score-chip" onclick="setSitRubric('p2', 0)">0 pt</button>
+                <button class="score-chip" onclick="setSitRubric('p2', 0.75)">0,75 pt</button>
+                <button class="score-chip" onclick="setSitRubric('p2', 1.5)">1,5 pt</button>
+              </div>
+            </div>
+            <div class="rubric-row">
+              <span><strong>Référence explicite au cours</strong> (séance / étude / chiffre)</span>
+              <div class="rubric-btns" data-sit-key="ref">
+                <button class="score-chip" onclick="setSitRubric('ref', 0)">0 pt</button>
+                <button class="score-chip" onclick="setSitRubric('ref', 0.5)">0,5 pt</button>
+                <button class="score-chip" onclick="setSitRubric('ref', 1)">1 pt</button>
+              </div>
+            </div>
+            <div class="rubric-total">
+              <span>Ta note estimée sur ce cas :</span>
+              <span style="color:var(--orange);" id="sitScoreTotal">Coche les 4 critères</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINDMAP VIEW -->
+    <section id="mindmapView" class="hidden">
+      <div class="card">
+        <div class="section-title">
+          <span>🧠 Atelier Carte Mentale / MindMap (Notée sur 8 points · 32 min)</span>
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;" onclick="togglePitfalls()">⚠️ 4 erreurs à éviter</button>
+        </div>
+
+        <div id="pitfallsPanel" class="hidden" style="margin-bottom:16px;">
+          <div class="pitfalls-grid">
+            <div class="pitfall-item"><strong>1. PHRASES (Critère 2)</strong>Des phrases entières recopiées sur les branches au lieu de mots-clés.</div>
+            <div class="pitfall-item"><strong>2. UNE LISTE (Critère 4)</strong>Le cours recopié dans l'ordre, sans niveaux hiérarchiques (≥ 3 niveaux).</div>
+            <div class="pitfall-item"><strong>3. MONOTONE (Critère 3)</strong>Une seule couleur, aucun symbole/image, aucune flèche entre branches.</div>
+            <div class="pitfall-item"><strong>4. FAUSSE (Critères 5-6)</strong>Des branches jolies mais notions vides ou erronées : le fond vaut 4/8 pts !</div>
+          </div>
+        </div>
+
+        <div class="steps-bar">
+          <div class="step-chip"><strong>1. Fermer</strong>Feuille horizontale (ou tableau), cours fermé : trace de mémoire.</div>
+          <div class="step-chip"><strong>2. Vérifier</strong>Affiche les notions attendues et complète en 2e couleur.</div>
+          <div class="step-chip"><strong>3. Cibler</strong>La 2e couleur montre tes points faibles à revoir en premier.</div>
+          <div class="step-chip"><strong>4. Auto-noter</strong>Évalue les 7 critères officiels (Forme 4 pts + Fond 4 pts).</div>
+        </div>
+
+        <div class="sit-tabs" id="mmTabs"></div>
+
+        <div class="sit-timer-bar">
+          <div>
+            <span class="badge" id="mmSessionBadge">Séance 2</span>
+            <span style="font-size:0.84rem;color:var(--muted);margin-left:8px;">Sujet au centre : <strong id="mmCenterLabel">Comment on apprend</strong></span>
+          </div>
+          <div class="sit-timer-controls">
+            <span class="timer-box" id="mmTimerDisplay">⏱️ 32:00</span>
+            <button class="btn btn-navy" id="mmTimerToggleBtn" style="padding:7px 12px;font-size:0.82rem;" onclick="toggleMmTimer()">▶ Démarrer</button>
+            <button class="btn btn-secondary" style="padding:7px 10px;font-size:0.82rem;" onclick="resetMmTimer()">↺ 32 min</button>
+          </div>
+        </div>
+
+        <div class="mm-mode-switch">
+          <button class="mm-mode-btn active" id="modeCanvasBtn" onclick="setMmDrawMode('canvas')">🎨 Dessiner ici (Tableau interactif horizontal)</button>
+          <button class="mm-mode-btn" id="modePaperBtn" onclick="setMmDrawMode('paper')">📄 Dessiner sur papier A4 (Conditions d'examen)</button>
+        </div>
+
+        <!-- PAPER MODE INFO -->
+        <div id="mmPaperArea" class="sit-prompt-box hidden">
+          <p class="sit-story">📄 Mode examen réel : prends une feuille blanche à l'horizontale et 4 stylos de couleur.</p>
+          <p class="sit-q">
+            1. Écris « <strong id="mmPaperCenter"></strong> » au centre avec un petit symbole.<br />
+            2. Trace les branches principales (épaisses, 1 couleur par branche), puis au moins 3 niveaux de mots-clés.<br />
+            3. Inscris <strong>un verbe sur chaque lien</strong> et trace <strong>au moins une flèche</strong> entre deux branches différentes.<br />
+            4. Une fois terminé, clique ci-dessous sur <strong>« Vérifier avec le corrigé &amp; noter sur 8 pts »</strong> et complète les oublis avec une couleur différente !
+          </p>
+        </div>
+
+        <!-- CANVAS MODE -->
+        <div id="mmCanvasArea">
+          <div class="canvas-toolbar">
+            <div class="tool-group">
+              <button class="tool-btn active" id="toolPenThick" onclick="setTool('penThick')" title="Branche principale épaisse">🖌️ Branche</button>
+              <button class="tool-btn" id="toolPenThin" onclick="setTool('penThin')" title="Sous-branche fine">✏️ Détail</button>
+              <button class="tool-btn" id="toolArrow" onclick="setTool('arrow')" title="Glisser pour tracer une flèche entre 2 branches">↗️ Flèche</button>
+              <button class="tool-btn" id="toolText" onclick="setTool('text')" title="Cliquer sur la feuille pour poser un mot-clé ou un verbe">🔤 Mot-clé</button>
+              <button class="tool-btn" id="toolEraser" onclick="setTool('eraser')" title="Effacer">🧽 Gomme</button>
+            </div>
+            <div class="tool-group" id="colorPalette">
+              <button class="color-dot active" style="background:#0f1e5a;" data-color="#0f1e5a" onclick="setColor('#0f1e5a')" title="Bleu marine"></button>
+              <button class="color-dot" style="background:#f28c28;" data-color="#f28c28" onclick="setColor('#f28c28')" title="Orange"></button>
+              <button class="color-dot" style="background:#16a34a;" data-color="#16a34a" onclick="setColor('#16a34a')" title="Vert"></button>
+              <button class="color-dot" style="background:#be123c;" data-color="#be123c" onclick="setColor('#be123c')" title="Bordeaux"></button>
+              <button class="color-dot" style="background:#0d9488;" data-color="#0d9488" onclick="setColor('#0d9488')" title="Turquoise"></button>
+              <button class="color-dot" style="background:#7c3aed;" data-color="#7c3aed" onclick="setColor('#7c3aed')" title="Violet (ex. 2e couleur)"></button>
+            </div>
+            <div class="tool-group">
+              <button class="tool-btn" onclick="stampCenterTopic()" title="Placer le sujet au centre">🎯 Centre</button>
+              <button class="tool-btn" onclick="undoCanvas()">↩ Annuler</button>
+              <button class="tool-btn" onclick="clearCanvasConfirm()">🗑 Effacer</button>
+              <button class="tool-btn" onclick="downloadCanvas()">💾 PNG</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="mmCanvas" width="1200" height="675"></canvas>
+            <div id="textPopover" class="mm-text-popover hidden">
+              <input type="text" id="mmTextInput" placeholder="Mot-clé ou verbe..." />
+              <button class="btn btn-primary" style="padding:6px 10px;font-size:0.8rem;" onclick="commitCanvasText()">OK</button>
+              <button class="btn btn-secondary" style="padding:6px 8px;font-size:0.8rem;" onclick="cancelCanvasText()">✕</button>
+            </div>
+          </div>
+          <p class="canvas-hint" id="canvasHint">
+            💡 Mode <strong>Branche</strong> actif : trace tes branches principales depuis le centre (une couleur par branche). Utilise <strong>🔤 Mot-clé</strong> pour écrire un mot ou un verbe sur un lien, et <strong>↗️ Flèche</strong> pour relier deux branches.
+          </p>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-secondary" onclick="goHome()">← Accueil</button>
+          <button class="btn btn-primary" id="toggleMmModelBtn" onclick="toggleMmModel()">👁 Vérifier avec le corrigé &amp; noter sur 8 pts</button>
+        </div>
+
+        <!-- MINDMAP MODEL & 8-PT GRILLE -->
+        <div id="mmModelArea" class="model-box hidden">
+          <h3>✅ Notions &amp; structure attendues (compare et complète en 2e couleur)</h3>
+          <div class="mm-branches-grid" id="mmBranchesGrid"></div>
+          <div class="model-block">
+            <strong>↗️ Idées de flèches transversales (Critère 7)</strong>
+            <div id="mmCrossLink"></div>
+          </div>
+
+          <div class="rubric-box">
+            <div style="font-weight:800;margin-bottom:4px;">🎯 Grille officielle de l'examen sur 8 points (Séance 6)</div>
+            <p style="font-size:0.81rem;color:var(--muted);margin-bottom:8px;">Chaque critère se note : 0 (absent), la moitié (partiel) ou en entier (présent).</p>
+
+            <div class="rubric-section-hdr">Forme · 4 points (4 gestes de Buzan, 1993)</div>
+            <div class="rubric-row">
+              <div><strong>1. Partir du centre</strong><span class="rubric-desc">Sujet au centre + image ou symbole ; page à l'horizontale</span></div>
+              <div class="rubric-btns" data-mm-key="c1">
+                <button class="score-chip" onclick="setMmRubric('c1', 0)">0</button>
+                <button class="score-chip" onclick="setMmRubric('c1', 0.5)">0,5</button>
+                <button class="score-chip" onclick="setMmRubric('c1', 1)">1 pt</button>
+              </div>
+            </div>
+            <div class="rubric-row">
+              <div><strong>2. Un mot par ligne</strong><span class="rubric-desc">Mots-clés ou expressions courtes sur les lignes ; aucune phrase</span></div>
+              <div class="rubric-btns" data-mm-key="c2">
+                <button class="score-chip" onclick="setMmRubric('c2', 0)">0</button>
+                <button class="score-chip" onclick="setMmRubric('c2', 0.5)">0,5</button>
+                <button class="score-chip" onclick="setMmRubric('c2', 1)">1 pt</button>
+              </div>
+            </div>
+            <div class="rubric-row">
+              <div><strong>3. Couleurs et images</strong><span class="rubric-desc">Une couleur par branche principale ; symboles, images ou flèches</span></div>
+              <div class="rubric-btns" data-mm-key="c3">
+                <button class="score-chip" onclick="setMmRubric('c3', 0)">0</button>
+                <button class="score-chip" onclick="setMmRubric('c3', 0.5)">0,5</button>
+                <button class="score-chip" onclick="setMmRubric('c3', 1)">1 pt</button>
+              </div>
+            </div>
+            <div class="rubric-row">
+              <div><strong>4. Une hiérarchie</strong><span class="rubric-desc">Branches principales épaisses près du centre ; ≥ 3 niveaux du général au détail</span></div>
+              <div class="rubric-btns" data-mm-key="c4">
+                <button class="score-chip" onclick="setMmRubric('c4', 0)">0</button>
+                <button class="score-chip" onclick="setMmRubric('c4', 0.5)">0,5</button>
+                <button class="score-chip" onclick="setMmRubric('c4', 1)">1 pt</button>
+              </div>
+            </div>
+
+            <div class="rubric-section-hdr">Fond · 4 points (Contenu &amp; liens)</div>
+            <div class="rubric-row">
+              <div><strong>5. Exactitude</strong><span class="rubric-desc">Aucune erreur sur les notions, définitions, études ou formules</span></div>
+              <div class="rubric-btns" data-mm-key="c5">
+                <button class="score-chip" onclick="setMmRubric('c5', 0)">0</button>
+                <button class="score-chip" onclick="setMmRubric('c5', 0.75)">0,75</button>
+                <button class="score-chip" onclick="setMmRubric('c5', 1.5)">1,5 pt</button>
+              </div>
+            </div>
+            <div class="rubric-row">
+              <div><strong>6. Couverture</strong><span class="rubric-desc">Les notions principales du sujet sont présentes</span></div>
+              <div class="rubric-btns" data-mm-key="c6">
+                <button class="score-chip" onclick="setMmRubric('c6', 0)">0</button>
+                <button class="score-chip" onclick="setMmRubric('c6', 0.75)">0,75</button>
+                <button class="score-chip" onclick="setMmRubric('c6', 1.5)">1,5 pt</button>
+              </div>
+            </div>
+            <div class="rubric-row">
+              <div><strong>7. Liens</strong><span class="rubric-desc">Un verbe sur chaque lien ; au moins une flèche entre deux branches</span></div>
+              <div class="rubric-btns" data-mm-key="c7">
+                <button class="score-chip" onclick="setMmRubric('c7', 0)">0</button>
+                <button class="score-chip" onclick="setMmRubric('c7', 0.5)">0,5</button>
+                <button class="score-chip" onclick="setMmRubric('c7', 1)">1 pt</button>
+              </div>
+            </div>
+
+            <div class="rubric-total">
+              <span id="mmSubTotals" style="font-size:0.88rem;color:var(--muted);">Forme : -/4 · Fond : -/4</span>
+              <span style="color:var(--orange);" id="mmScoreTotal">Coche les 7 critères</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Basé sur le cours MTU (Y. El Hasnaoui &amp; K. Mhamdi) — ENIAD Berkane • Examen final 1 h 30 : QCU + Situations (6 pts) + MindMap (8 pts)
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "Quel est l'objectif principal du module Méthodologie de Travail Universitaire (MTU) ?",
+    "options": [
+      "Améliorer uniquement son niveau de français",
+      "Devenir autonome et efficace dans son travail d'étudiant",
+      "Préparer les concours des grandes écoles",
+      "Apprendre à programmer avec l'intelligence artificielle"
+    ],
+    "answer": 1,
+    "explanation": "L'objectif du module MTU est de devenir autonome (savoir quoi faire, quand et comment sans attendre qu'on le demande) et efficace (obtenir plus de résultats pour le même temps de travail)."
+  },
+  {
+    "id": 2,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "Combien de parties compte l'examen final de MTU (1 h 30) et lesquelles sont-elles ?",
+    "options": [
+      "Deux parties : un QCM et une rédaction",
+      "Trois parties : un QCU, des situations à analyser et une MindMap",
+      "Quatre parties : une par compétence clé du module",
+      "Une seule partie : une étude de cas complète"
+    ],
+    "answer": 1,
+    "explanation": "L'examen final dure 1 h 30 et comprend 3 parties : un QCU (Questions à Choix Unique), des situations à analyser et une carte mentale (MindMap)."
+  },
+  {
+    "id": 3,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "Parmi les affirmations suivantes sur les « idées reçues » en prépa, laquelle est VRAIE ?",
+    "options": [
+      "Comprendre le cours en amphi suffit pour réussir les DS",
+      "Demander de l'aide à un enseignant est un aveu de faiblesse",
+      "Une question précise posée à un enseignant est une marque d'autonomie",
+      "Avoir des difficultés au début signifie qu'on n'a pas sa place en prépa"
+    ],
+    "answer": 2,
+    "explanation": "Le cours présente les notions, mais seul le travail personnel les installe. Les difficultés de démarrage sont normales, et poser une question précise est une marque d'autonomie."
+  },
+  {
+    "id": 4,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "Quelles sont les trois grandes ruptures entre le lycée et la classe préparatoire ?",
+    "options": [
+      "Méthode, Langue et Domaine",
+      "Volume, Horaires et Matériel",
+      "Mémoire, Stress et Examens",
+      "Organisation, Groupe et Moyenne"
+    ],
+    "answer": 0,
+    "explanation": "Les trois ruptures sont : la Méthode (volume, rythme, autonomie), la Langue (français plus exigeant puis anglais) et le Domaine (notamment l'IA qui peut aider à apprendre ou apprendre à votre place)."
+  },
+  {
+    "id": 5,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "Selon Coulon (1997), quel est l'ordre exact des trois temps du « métier d'étudiant » ?",
+    "options": [
+      "Apprentissage → Adaptation → Affiliation",
+      "Étrangeté → Apprentissage → Affiliation",
+      "Découverte → Étrangeté → Maîtrise",
+      "Étrangeté → Autonomie → Réussite"
+    ],
+    "answer": 1,
+    "explanation": "Coulon (1997) distingue trois temps : l'Étrangeté (tout est nouveau, les règles implicites échappent), l'Apprentissage (on observe, on essaie, on s'adapte) et l'Affiliation (on sait ce qui est attendu et comment y répondre)."
+  },
+  {
+    "id": 6,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "« Avoir 16 à l'examen d'Algèbre » est un exemple de :",
+    "options": [
+      "Objectif d'action",
+      "Objectif de résultat",
+      "Technique de révision",
+      "Indicateur de suivi hebdomadaire"
+    ],
+    "answer": 1,
+    "explanation": "Une note visée est un objectif de résultat. Pour l'atteindre, il faut le traduire en objectifs d'action concrets (ce que l'on fait chaque semaine et que l'on coche dans le tableau de suivi)."
+  },
+  {
+    "id": 7,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "Dans le tableau de suivi hebdomadaire de ses objectifs, que coche-t-on chaque semaine ?",
+    "options": [
+      "Sa note du dernier DS",
+      "Son niveau de motivation du jour",
+      "Si l'action prévue a été réalisée",
+      "Le nombre total d'heures de cours suivies"
+    ],
+    "answer": 2,
+    "explanation": "On suit ses actions concrètes (si l'action prévue est faite), car c'est sur les actions qu'on a un contrôle direct."
+  },
+  {
+    "id": 8,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Quelle est la capacité approximative de la mémoire de travail selon Cowan (2001) ?",
+    "options": [
+      "Illimitée, seul l'accès pose problème",
+      "Environ quatre éléments à la fois",
+      "Environ quinze éléments à la fois",
+      "Un seul élément à la fois"
+    ],
+    "answer": 1,
+    "explanation": "La mémoire de travail est très limitée : environ 4 éléments à la fois (Cowan, 2001). Les experts l'allègent en regroupant (chunking) plusieurs informations en un seul bloc."
+  },
+  {
+    "id": 9,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Concernant la mémoire à long terme, quel est le véritable problème pour l'étudiant ?",
+    "options": [
+      "Sa capacité de stockage est trop petite",
+      "Elle s'efface complètement après 24 heures",
+      "L'accès (savoir récupérer l'information au bon moment)",
+      "Elle ne stocke que les images"
+    ],
+    "answer": 2,
+    "explanation": "La capacité de la mémoire à long terme n'est pas le problème ; c'est la récupération. Un savoir qu'on ne parvient pas à récupérer le jour de l'examen est, pour l'examen, un savoir perdu."
+  },
+  {
+    "id": 10,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Que dit le cours à propos de l'affirmation répandue « On oublie 70 % d'un cours en 24 heures » ?",
+    "options": [
+      "C'est le résultat exact mesuré par Ebbinghaus sur des cours universitaires",
+      "Personne ne l'a mesuré sur un cours : Ebbinghaus a testé des syllabes sans sens sur un seul sujet",
+      "C'est vrai uniquement si on ne surligne pas son cours",
+      "Cela a été prouvé par Murre et Dros en 2015 sur 1 000 étudiants"
+    ],
+    "answer": 1,
+    "explanation": "Ebbinghaus (1885), puis Murre et Dros (2015), ont mesuré le réapprentissage de syllabes sans signification sur un seul sujet. Un cours compris s'oublie moins vite, et « 70 % en 24 h » n'a jamais été mesuré."
+  },
+  {
+    "id": 11,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Pourquoi la relecture donne-t-elle l'« illusion de savoir » ?",
+    "options": [
+      "Parce que le texte devient familier, et on confond reconnaître avec savoir restituer",
+      "Parce que la mémoire de travail est trop grande",
+      "Parce que lire deux fois suffit toujours à mémoriser",
+      "Parce que le surlignage empêche les yeux de bouger"
+    ],
+    "answer": 0,
+    "explanation": "À la relecture, la familiarité se fait passer pour de la maîtrise. L'antidote est de fermer le cours et d'essayer de restituer : ce qu'on ne retrouve pas, on ne le sait pas encore."
+  },
+  {
+    "id": 12,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Selon la revue de Dunlosky et al. (2013), quelles sont les DEUX techniques de révision à utilité élevée ?",
+    "options": [
+      "Relire et surligner",
+      "Résumer et recopier le cours",
+      "Se tester (pratique de récupération) et espacer (pratique espacée)",
+      "Surligner et écouter des enregistrements audio"
+    ],
+    "answer": 2,
+    "explanation": "Dunlosky et al. (2013) classent « se tester » et « espacer » en utilité élevée ; « alterner » et « s'expliquer » en utilité modérée ; « relire, surligner, résumer » en utilité faible."
+  },
+  {
+    "id": 13,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Dans l'expérience de Roediger et Karpicke (2006) comparant relecture vs test sans notes, qui obtient les meilleurs résultats ?",
+    "options": [
+      "La relecture gagne à 5 minutes ET à une semaine",
+      "Se tester gagne à 5 minutes ET à une semaine",
+      "Relire gagne à 5 minutes (83 % vs 71 %), mais se tester gagne à une semaine (61 % vs 40 %)",
+      "Les deux groupes obtiennent exactement le même score"
+    ],
+    "answer": 2,
+    "explanation": "À 5 minutes, le texte est encore frais donc la relecture l'emporte (83 % vs 71 %). Mais une semaine plus tard, le classement s'inverse nettement : se tester obtient 61 % contre 40 %."
+  },
+  {
+    "id": 14,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Quel est l'impact du feedback lorsqu'on se teste (Rowland, 2014) ?",
+    "options": [
+      "Aucun impact, l'important est seulement de répondre",
+      "L'effet est presque deux fois plus fort avec un feedback, et se tromper aide à retenir si on reçoit un feedback ensuite",
+      "Le feedback nuit à la mémorisation car il supprime l'effort",
+      "Il n'est utile que pour les QCM en ligne"
+    ],
+    "answer": 1,
+    "explanation": "D'après Rowland (2014), l'effet de test est presque doublé avec feedback. Se tromper à l'entraînement aide même à mieux retenir, à condition de vérifier la correction ensuite."
+  },
+  {
+    "id": 15,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Que désigne le concept de « difficulté désirable » introduit par Bjork ?",
+    "options": [
+      "Le fait de choisir des exercices impossibles à résoudre",
+      "L'effort nécessaire pour retrouver une information en mémoire, qui paraît désagréable mais renforce son accès",
+      "Le stress ressenti la veille d'un examen",
+      "La difficulté liée à un cours mal rédigé"
+    ],
+    "answer": 1,
+    "explanation": "Se tester dérange car on découvre ce qu'on ne sait pas, mais cet effort de récupération (difficulté désirable) est précisément ce qui renforce durablement l'accès au savoir."
+  },
+  {
+    "id": 16,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Dans le plan simple d'espacement des révisions vu en séance 2, que faire à J+1 et à J+21 ?",
+    "options": [
+      "J+1 : tout relire ; J+21 : surligner le cours",
+      "J+1 : 10 minutes de rappel sans notes ; J+21 : une carte mentale de mémoire comparée au cours",
+      "J+1 : un sujet d'annales ; J+21 : recopier le cours au propre",
+      "J+1 : ne rien faire ; J+21 : relire le résumé de l'IA"
+    ],
+    "answer": 1,
+    "explanation": "Le plan simple propose : J+1 (10 min de rappel sans notes), J+3 à J+7 (refaire 2 exercices sans correction), J+21 (carte mentale de mémoire comparée au cours), puis avant l'examen (annales en temps limité)."
+  },
+  {
+    "id": 17,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Que montrent Rohrer et Taylor (2007) sur le fait d'alterner (entrelacer) les types d'exercices ?",
+    "options": [
+      "C'est plus facile à l'entraînement et moins bon à l'examen",
+      "C'est plus dur à l'entraînement, mais donne 65 % de réussite une semaine plus tard contre 20 % par blocs",
+      "Il vaut mieux faire 10 exercices identiques à la suite",
+      "Cela ne fonctionne qu'en langues étrangères"
+    ],
+    "answer": 1,
+    "explanation": "Mélanger les types d'exercices oblige d'abord à reconnaître quelle méthode s'applique avant de l'appliquer : plus difficile sur le moment, mais 65 % de réussite contre 20 % une semaine plus tard."
+  },
+  {
+    "id": 18,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Que disent les études rigoureuses (Pashler et al., 2008) sur les « styles d'apprentissage » (visuel, auditif, kinesthésique) ?",
+    "options": [
+      "Chaque étudiant doit absolument étudier selon son style dominant",
+      "L'idée n'est pas confirmée : ce qui compte, c'est d'adapter la méthode au contenu (ex. un schéma pour un circuit)",
+      "Seul le style visuel fonctionne en école d'ingénieurs",
+      "Les étudiants auditifs réussissent toujours mieux en amphi"
+    ],
+    "answer": 1,
+    "explanation": "Bien que très répandue (89 % des articles selon Newton, 2015), l'hypothèse des styles d'apprentissage n'est pas confirmée (Pashler et al., 2008). On adapte la méthode au contenu, pas à un prétendu style."
+  },
+  {
+    "id": 19,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Comment gérer la charge cognitive liée à l'apprentissage en français (langue moins maîtrisée, Roussel et al., 2017) ?",
+    "options": [
+      "Ne jamais utiliser sa langue maternelle pour réfléchir",
+      "Se tester de mémoire dans la langue de son choix pour retrouver l'idée, puis terminer en reformulant les termes clés en français",
+      "Traduire mot à mot tout le polycopié avant de réviser",
+      "Apprendre uniquement les formules sans le vocabulaire"
+    ],
+    "answer": 1,
+    "explanation": "Lire dans une langue moins maîtrisée occupe une part de la mémoire de travail. On peut faire le rappel dans la langue de son choix pour retrouver l'idée, puis reformuler les termes clés en français avant le DS."
+  },
+  {
+    "id": 20,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Dans l'étude de Buehler, Griffin et Ross (1994) sur l'erreur de planification (prévu : 34 j, pire scénario : 49 j), combien de jours a-t-il fallu en réalité aux étudiants ?",
+    "options": [
+      "30 jours",
+      "34 jours",
+      "49 jours",
+      "55,5 jours (environ 56 jours)"
+    ],
+    "answer": 3,
+    "explanation": "Il leur a fallu en moyenne 55,5 jours (plus que leur pire scénario !), et seuls 30 % ont fini à la date prévue. On sous-estime presque toujours la durée de nos propres tâches."
+  },
+  {
+    "id": 21,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Quel est le bon ordre des 5 étapes pour planifier sa semaine ?",
+    "options": [
+      "Bloquer → Lister → Découper → Vérifier → Réserver",
+      "Lister → Découper → Réserver une marge → Bloquer un créneau → Vérifier",
+      "Réserver → Bloquer → Lister → Abandonner → Vérifier",
+      "Découper → Surligner → Planifier → Relire → Tester"
+    ],
+    "answer": 1,
+    "explanation": "Les 5 étapes sont : 1. Lister toutes les tâches (sport/vie perso compris), 2. Découper en étapes (Kruger & Evans, 2004), 3. Réserver une marge (~1/3), 4. Bloquer un jour et une heure (Gollwitzer & Sheeran, 2006), 5. Vérifier en fin de semaine."
+  },
+  {
+    "id": 22,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Dans la matrice d'Eisenhower, quelle est « la case qui fait réussir » mais qu'on néglige le plus souvent ?",
+    "options": [
+      "Important et urgent (FAIRE)",
+      "Important, pas urgent (PLANIFIER)",
+      "Urgent, pas important (LIMITER)",
+      "Ni urgent ni important (ABANDONNER)"
+    ],
+    "answer": 1,
+    "explanation": "La case « Important, pas urgent » (ex : réviser tôt, reprendre un chapitre 3 semaines avant l'examen, poser une question à l'enseignant) est celle qui fait réussir, à condition de la planifier."
+  },
+  {
+    "id": 23,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Dans la matrice d'Eisenhower, comment classe-t-on le plus souvent « Répondre aux messages du groupe de la promo » ?",
+    "options": [
+      "Important et urgent",
+      "Important, pas urgent",
+      "Urgent, pas important (à limiter)",
+      "Ni urgent ni important"
+    ],
+    "answer": 2,
+    "explanation": "Les messages et sollicitations donnent un sentiment d'urgence mais sont rarement importants : ils relèvent de la case « Urgent, pas important » qu'il faut limiter."
+  },
+  {
+    "id": 24,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Selon Steel (2007), pourquoi procrastine-t-on principalement ?",
+    "options": [
+      "Uniquement par manque d'intelligence ou par paresse innée",
+      "À cause de quatre facteurs sur lesquels on peut agir : tâche désagréable, distraction proche, échéance lointaine, doute de réussir",
+      "Parce qu'on a trop de temps libre dans son planning",
+      "Parce qu'on dort trop"
+    ],
+    "answer": 1,
+    "explanation": "La procrastination n'est pas de la paresse : elle résulte de quatre leviers identifiés par Steel (2007) sur lesquels on peut agir concrètement."
+  },
+  {
+    "id": 25,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Quelles sont les trois parades contre la procrastination vues en séance 3 ?",
+    "options": [
+      "Boire du café, travailler la nuit, couper Internet",
+      "Éloigner le téléphone (hors de portée), démarrer par une petite tâche précise, donner un créneau fixe (jour + heure)",
+      "Attendre d'être motivé, changer d'agenda, réviser en groupe",
+      "Surligner le cours, relire trois fois, écouter de la musique"
+    ],
+    "answer": 1,
+    "explanation": "Les trois parades sont : 1. Éloigner le téléphone (hors de portée, pas seulement retourné), 2. Commencer par une petite tâche précise (« refaire l'exercice 3 », pas « réviser l'Analyse »), 3. Donner un créneau précis."
+  },
+  {
+    "id": 26,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Que conclut le cours sur la technique Pomodoro (25 min de travail / 5 min de pause) ?",
+    "options": [
+      "C'est une règle scientifique obligatoire pour tous les étudiants",
+      "C'est un outil possible (moins de fatigue avec pauses fixes selon Biwer et al., 2023), mais pas une règle universelle",
+      "Elle est prouvée inefficace dans toutes les études",
+      "Elle doit toujours durer 60 minutes de travail et 2 minutes de pause"
+    ],
+    "answer": 1,
+    "explanation": "Biwer et al. (2023) ont trouvé moins de fatigue avec des pauses fixes, mais deux études plus récentes ne retrouvent pas cet avantage : c'est donc un outil utile possible, pas une règle absolue."
+  },
+  {
+    "id": 27,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Que montre l'étude d'Okano et al. (2019) sur le lien entre sommeil et notes ?",
+    "options": [
+      "Seule la nuit juste avant l'examen compte",
+      "Une nuit blanche la veille permet de rattraper le retard efficacement",
+      "La durée, la qualité et la régularité du sommeil du mois et de la semaine avant l'examen sont liées aux notes (~1/4 des écarts), pas la nuit précédente seule",
+      "Le sommeil n'a aucun lien avec la consolidation de la mémoire"
+    ],
+    "answer": 2,
+    "explanation": "Le sommeil du mois et de la semaine avant l'examen explique près d'un quart des écarts de notes (corrélation, pas preuve causale ; mais Diekelmann & Born, 2010 montrent que le sommeil consolide l'apprentissage). Le sommeil fait partie du planning, pas de la marge."
+  },
+  {
+    "id": 28,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Quelles sont les deux fonctions de la prise de notes ?",
+    "options": [
+      "Recopier le tableau et rassurer l'enseignant",
+      "Pendant le cours (choisir, reformuler, organiser) et après le cours (relire, se tester, compléter)",
+      "Écrire le plus de mots possible et photographier les diapositives",
+      "Mémoriser en amphi pour ne plus jamais relire ses notes"
+    ],
+    "answer": 1,
+    "explanation": "Prendre des notes sert deux fois : en écrivant (encodage actif) puis en relisant (outil de révision). Des notes jamais relues ne servent qu'une fois."
+  },
+  {
+    "id": 29,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Que conclut la méta-analyse de Flanigan et al. (2024) sur la prise de notes au clavier contre au stylo ?",
+    "options": [
+      "Le clavier donne de bien meilleurs résultats car on note plus de mots",
+      "Le stylo garde un petit avantage, et relire ses notes double cet avantage (0,42 avec relecture contre 0,21 sans)",
+      "Il est interdit d'utiliser un ordinateur pour réviser",
+      "Noter plus de mots garantit de mieux comprendre"
+    ],
+    "answer": 1,
+    "explanation": "Noter plus n'est pas apprendre plus : au clavier on recopie souvent mot à mot. Le stylo garde un petit avantage (Flanigan et al., 2024), doublé par la relecture active (en se testant). L'essentiel reste de reformuler."
+  },
+  {
+    "id": 30,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Parmi les quatre signaux de l'enseignant (Annonce, Définition, Exemple, Insistance), quel est le SEUL cas où l'on note mot pour mot ?",
+    "options": [
+      "L'exemple (« Par exemple... »)",
+      "La définition (« On appelle... »)",
+      "L'annonce (« Il y a trois raisons... »)",
+      "Les anecdotes personnelles du professeur"
+    ],
+    "answer": 1,
+    "explanation": "La définition est le seul cas où l'on note (presque) mot pour mot. Pour l'exemple, on note quelques mots après « ex. » ; pour l'insistance, on ajoute « ! »."
+  },
+  {
+    "id": 31,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Comment sont organisées les quatre zones d'une page Cornell (Pauk et Owens, 2010) ?",
+    "options": [
+      "Haut : résumé ; Gauche : notes du cours ; Droite : questions ; Bas : date",
+      "Haut : module/date/thème ; Droite : notes du cours ; Gauche : questions et mots-clés (après le cours) ; Bas : résumé de 2-3 lignes",
+      "Quatre colonnes identiques pour quatre matières différentes",
+      "Uniquement deux colonnes sans en-tête ni résumé"
+    ],
+    "answer": 1,
+    "explanation": "La page Cornell sépare : En-tête en haut, Notes à droite (pendant le cours), Questions/mots-clés à gauche et Résumé en bas (le soir même), puis on cache la droite pour se tester avant l'examen."
+  },
+  {
+    "id": 32,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Quels sont les trois temps d'utilisation de la page Cornell ?",
+    "options": [
+      "Avant le cours, pendant le cours, après l'examen",
+      "Pendant le cours (colonne de droite), le soir même (questions à gauche + résumé en bas), avant l'examen (cacher la droite et répondre)",
+      "Recopier, surligner, photographier",
+      "Lundi, mercredi, dimanche"
+    ],
+    "answer": 1,
+    "explanation": "Une page Cornell se remplit en trois temps, et c'est le troisième (cacher la colonne de droite et répondre de mémoire aux questions de gauche) qui prépare directement l'examen."
+  },
+  {
+    "id": 33,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Lors d'une démonstration au tableau, pourquoi recopier le tableau ne suffit-il pas ?",
+    "options": [
+      "Parce que le tableau est souvent faux",
+      "Parce que le tableau donne les étapes du calcul, tandis que l'oral de l'enseignant explique le pourquoi (la raison, la méthode, le piège à éviter)",
+      "Parce qu'il vaut mieux tout photographier",
+      "Parce que seul le résultat final compte à l'examen"
+    ],
+    "answer": 1,
+    "explanation": "Vos notes doivent garder les deux : les étapes écrites au tableau ET leurs raisons données à l'oral."
+  },
+  {
+    "id": 34,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Selon l'étude de Sana, Weston et Cepeda (2013), quel est l'effet d'un écran d'ordinateur ouvert (navigation hors cours) en amphi ?",
+    "options": [
+      "Il ne pénalise que l'étudiant qui navigue (-5 %)",
+      "Il fait baisser les résultats de 11 % chez celui qui navigue, et de 17 % chez ses voisins qui voient l'écran",
+      "Il n'a aucun impact sur les voisins",
+      "Il améliore la concentration grâce au multitâche"
+    ],
+    "answer": 1,
+    "explanation": "La distraction visuelle coûte à celui qui navigue (-11 %) et encore plus à ses voisins (-17 %). Règle du cours : écran fermé, téléphone hors de portée."
+  },
+  {
+    "id": 35,
+    "session": "S5",
+    "sessionTitle": "Séance 5 : Atelier — De l'idée à la carte",
+    "q": "Dans un travail en îlot, quels sont les trois rôles qui font avancer le groupe ?",
+    "options": [
+      "Le chef, le critique et l'observateur",
+      "L'animateur (temps et consignes), le secrétaire (écrit pour le groupe) et le rapporteur (présente à la classe)",
+      "Le lecteur, le correcteur et le dessinateur",
+      "Le rédacteur, le chercheur et le vérificateur"
+    ],
+    "answer": 1,
+    "explanation": "Les trois rôles définis en séance 5 sont : l'animateur, le secrétaire (qui écrit sur la feuille A3) et le rapporteur (qui présente le travail du groupe)."
+  },
+  {
+    "id": 36,
+    "session": "S5",
+    "sessionTitle": "Séance 5 : Atelier — De l'idée à la carte",
+    "q": "Selon Diehl et Stroebe (1987), pourquoi un brainstorming oral en groupe produit-il souvent MOINS d'idées que des personnes travaillant seules ?",
+    "options": [
+      "Par manque d'imagination des étudiants",
+      "Parce qu'une seule personne parle à la fois : les autres attendent, oublient ou retiennent leurs idées",
+      "Parce que le temps est toujours trop court",
+      "Parce qu'on ne critique pas assez vite"
+    ],
+    "answer": 1,
+    "explanation": "À l'oral en groupe, le tour de parole crée un blocage de production. D'où la règle d'or : écrire seul d'abord, mettre en commun ensuite, juger à la fin."
+  },
+  {
+    "id": 37,
+    "session": "S5",
+    "sessionTitle": "Séance 5 : Atelier — De l'idée à la carte",
+    "q": "Quel est le point commun aux trois techniques de génération d'idées (Brainstorming, Groupe nominal, Brainwriting 6-3-5) ?",
+    "options": [
+      "On vote d'abord avant de chercher des idées",
+      "On sépare la phase où l'on produit des idées de la phase où l'on juge",
+      "On travaille uniquement à l'oral",
+      "On commence par rédiger le plan définitif"
+    ],
+    "answer": 1,
+    "explanation": "Dans les trois techniques (Osborn 1953, Delbecq & Van de Ven 1971, Rohrbach 1969), on ne critique jamais pendant la production : on sépare produire et juger."
+  },
+  {
+    "id": 38,
+    "session": "S5",
+    "sessionTitle": "Séance 5 : Atelier — De l'idée à la carte",
+    "q": "Comment fonctionne la technique du Brainwriting 6-3-5 (Rohrbach, 1969) ?",
+    "options": [
+      "On débat à l'oral pendant 6 minutes sur 3 sujets",
+      "En silence, chacun écrit trois idées sur une grille qui passe ensuite au voisin",
+      "On classe directement 5 documents en 3 colonnes",
+      "Un seul membre écrit pendant que 5 autres dictent"
+    ],
+    "answer": 1,
+    "explanation": "Le Brainwriting 6-3-5 se fait en silence : chacun écrit 3 idées sur une grille qui circule au voisin, ce qui évite le blocage de l'oral tout en s'inspirant des autres."
+  },
+  {
+    "id": 39,
+    "session": "S5",
+    "sessionTitle": "Séance 5 : Atelier — De l'idée à la carte",
+    "q": "Dans quel ordre construit-on un plan de la liste à la carte ?",
+    "options": [
+      "Ordonner → Produire → Structurer → Classer",
+      "Produire → Classer (en familles d'idées) → Structurer (en carte) → Ordonner (en plan)",
+      "Structurer → Juger → Produire → Résumer",
+      "Classer → Copier → Ordonner → Mémoriser"
+    ],
+    "answer": 1,
+    "explanation": "Un plan se construit en quatre temps : 1. Produire (sans juger), 2. Classer (familles d'idées nommées, puis sélection), 3. Structurer (carte mentale avec liens), 4. Ordonner (plan avec titre, parties et exemples)."
+  },
+  {
+    "id": 40,
+    "session": "S5",
+    "sessionTitle": "Séance 5 : Atelier — De l'idée à la carte",
+    "q": "Comment réalise-t-on une vraie synthèse de trois documents (A, B, C) ?",
+    "options": [
+      "En résumant d'abord le document A, puis le document B, puis le document C",
+      "En créant une branche par idée commune (pas par document), en marquant la source (A, B, C) et en comparant avec des connecteurs (alors que, aussi, chacun)",
+      "En recopiant uniquement le document le plus long",
+      "En supprimant toute référence aux documents d'origine"
+    ],
+    "answer": 1,
+    "explanation": "Une synthèse compare les documents autour d'idées communes (« A révise la veille, alors que B et C travaillent chaque semaine ») ; elle ne les résume pas un par un."
+  },
+  {
+    "id": 41,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Quelle différence fondamentale existe-t-il entre une carte mentale recopiée cours ouvert et une carte mentale faite de mémoire ?",
+    "options": [
+      "La carte recopiée est plus jolie donc on la retient mieux",
+      "Recopiée, c'est une relecture (illusion de savoir) ; faite de mémoire, c'est un test qui révèle les trous",
+      "Il n'y a aucune différence selon Karpicke et Blunt (2011)",
+      "La carte de mémoire ne sert que pour les matières littéraires"
+    ],
+    "answer": 1,
+    "explanation": "Karpicke et Blunt (2011) montrent que se tester fait mieux retenir, une semaine plus tard, que construire une carte avec le texte sous les yeux."
+  },
+  {
+    "id": 42,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Quels sont les quatre temps pour réviser efficacement avec une carte mentale ?",
+    "options": [
+      "Lire → Surligner → Recopier → Colorier",
+      "Fermer (feuille blanche) → Vérifier (compléter en 2e couleur) → Cibler (travailler la 2e couleur) → Refaire (quelques jours plus tard)",
+      "Ouvrir le cours → Copier les titres → Ajouter des images → Relire",
+      "Demander à l'IA → Imprimer → Lire → Archiver"
+    ],
+    "answer": 1,
+    "explanation": "Les 4 temps sont : 1. Fermer le cours, 2. Vérifier et compléter dans une deuxième couleur, 3. Cibler ce qui est en deuxième couleur (vos points faibles), 4. Refaire sur feuille blanche à J+n."
+  },
+  {
+    "id": 43,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Quel est le principe de la boîte de Leitner (1972) / Anki pour les cartes questions-réponses ?",
+    "options": [
+      "On révise toutes les cartes dans le même ordre chaque jour",
+      "Les cartes ratées reviennent plus souvent, et les cartes réussies s'espacent",
+      "On jette les cartes dès qu'on s'est trompé une fois",
+      "On écrit la question et la réponse sur la même face"
+    ],
+    "answer": 1,
+    "explanation": "La boîte de Leitner (et les logiciels comme Anki) combine pratique de récupération et espacement adaptatif : on revoit plus fréquemment ce qu'on rate."
+  },
+  {
+    "id": 44,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Dans la grille d'évaluation de la carte mentale à l'examen (notée sur 8 points), comment les points sont-ils répartis ?",
+    "options": [
+      "6 points pour la forme et 2 points pour le fond",
+      "4 points pour la Forme (4 gestes de Buzan) et 4 points pour le Fond (exactitude 1,5 ; couverture 1,5 ; liens avec verbe + flèche 1)",
+      "8 points uniquement pour l'exactitude des définitions",
+      "4 points pour les couleurs et 4 points pour le nombre de phrases"
+    ],
+    "answer": 1,
+    "explanation": "La grille sur 8 pts équilibre exactement Forme (4 pts : centre, un mot/ligne, couleurs/images, hiérarchie) et Fond (4 pts : exactitude, couverture, liens portant un verbe + au moins une flèche transversale)."
+  },
+  {
+    "id": 45,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Dans les cartes mentales attendues en MTU, que doit porter chaque lien entre deux idées ?",
+    "options": [
+      "Un numéro d'ordre",
+      "Une phrase complète",
+      "Un verbe",
+      "Une date"
+    ],
+    "answer": 2,
+    "explanation": "Critère 7 de la grille : un verbe sur chaque lien (pour dire comment deux idées se relient) et au moins une flèche entre deux branches."
+  },
+  {
+    "id": 46,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "À l'examen, que demande précisément le verbe de consigne « En déduire » ?",
+    "options": [
+      "Redémontrer toute la propriété depuis zéro",
+      "Utiliser le résultat précédent (même si on n'a pas su le démontrer à la question d'avant)",
+      "Donner uniquement un exemple numérique",
+      "Citer le nom du théorème sans calcul"
+    ],
+    "answer": 1,
+    "explanation": "« En déduire » signifie s'appuyer sur le résultat de la question précédente — même si l'on n'a pas réussi à le démontrer. (« Montrer » attend une preuve complète, « Justifier » une définition/propriété/théorème)."
+  },
+  {
+    "id": 47,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Il reste 20 minutes à l'examen : l'exercice 2 (2 pts) vous bloque, l'exercice 3 (6 pts) n'est pas commencé. Que recommande le cours ?",
+    "options": [
+      "Continuer l'exercice 2 jusqu'à trouver coûte que coûte",
+      "Passer immédiatement à l'exercice 3 (6 pts), puis revenir à l'exercice 2 s'il reste du temps",
+      "Rendre la copie pour éviter le stress",
+      "Recopier l'énoncé de l'exercice 2 au propre"
+    ],
+    "answer": 1,
+    "explanation": "Le barème répartit votre temps : on garde 10 min de relecture au départ, on calcule le temps par point, et on ne sacrifie jamais un exercice à 6 pts pour rester bloqué sur 2 pts."
+  },
+  {
+    "id": 48,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Pourquoi écrire ses inquiétudes 10 minutes avant l'examen peut-il aider (Ramirez et Beilock, 2011) ?",
+    "options": [
+      "Parce que les inquiétudes occupent la mémoire de travail, et les écrire la libère (même si l'effet n'est pas garanti : Myers et al., 2021)",
+      "Parce que cela garantit +5 points à chaque examen",
+      "Parce que cela remplace la relecture du cours",
+      "Parce que cela fait dormir plus vite"
+    ],
+    "answer": 0,
+    "explanation": "L'anxiété surcharge la mémoire de travail ; mettre ses inquiétudes sur papier peut la libérer (Ramirez & Beilock, 2011), tout en gardant à l'esprit la limite relevée par Myers et al. (2021)."
+  },
+  {
+    "id": 49,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Que montre la recherche (Rayner et al., 2016) à propos des applications de « lecture rapide » (mots qui défilent un par un) ?",
+    "options": [
+      "Elles doublent la vitesse sans aucune perte de compréhension",
+      "Les mouvements des yeux prennent moins de 10 % du temps : empêcher de revenir en arrière fait baisser la compréhension",
+      "Elles sont la meilleure méthode pour réviser un examen",
+      "Lire lentement empêche de comprendre"
+    ],
+    "answer": 1,
+    "explanation": "Ce qui prend du temps en lecture, c'est comprendre, pas bouger les yeux (< 10 %). On peut survoler pour saisir l'essentiel, mais lire vite et tout comprendre à la fois est un mythe."
+  },
+  {
+    "id": 50,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Après avoir lu une page de cours pour l'apprendre, quel est le geste le plus sûr pour savoir si vous l'avez comprise ?",
+    "options": [
+      "La relire une deuxième fois attentivement",
+      "Cacher le texte et répondre à vos questions de marge (puis ne relire que les ✗)",
+      "Surligner les phrases les plus importantes",
+      "La recopier intégralement dans un autre cahier"
+    ],
+    "answer": 1,
+    "explanation": "Lire pour apprendre se fait en 4 étapes : 1. Survoler, 2. Questionner en marge (en pourquoi/comment), 3. Cacher et répondre, 4. Vérifier et ne relire que les ✗."
+  },
+  {
+    "id": 51,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Quand on ne comprend pas une notion, dans quel ordre doit-on chercher l'information ?",
+    "options": [
+      "1. ChatGPT → 2. Un blog web → 3. Le cours",
+      "1. Le support du cours → 2. L'enseignant (ou un camarade) → 3. Le web (comparé au cours)",
+      "1. Wikipédia → 2. YouTube → 3. L'enseignant",
+      "1. Les réseaux sociaux → 2. Le web → 3. Le cours"
+    ],
+    "answer": 1,
+    "explanation": "Le cours reste la référence de comparaison pour tout le reste. Si un site contredit le cours, le cours fait foi jusqu'à ce que l'enseignant tranche."
+  },
+  {
+    "id": 52,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Qu'est-ce que la « lecture latérale » pratiquée par les vérificateurs (Wineburg et McGrew, 2017) ?",
+    "options": [
+      "Lire la page de gauche à droite très rapidement",
+      "Quitter la page immédiatement (ouvrir un nouvel onglet) pour vérifier qui est l'auteur ou l'organisme derrière le site",
+      "Lire uniquement la page « À propos » écrite par le site lui-même",
+      "Juger la fiabilité du site à son design et son allure sérieuse"
+    ],
+    "answer": 1,
+    "explanation": "Contrairement à la grille CRAAP qui reste sur la page, la lecture latérale (et la méthode SIFT de Caulfield, 2019) sort de la page pour enquêter sur la source."
+  },
+  {
+    "id": 53,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Pour rechercher uniquement des documents PDF contenant l'expression exacte « effet de test » sans le mot « vidéo », quelle requête utiliser ?",
+    "options": [
+      "effet de test pdf sans vidéo",
+      "\"effet de test\" filetype:pdf -vidéo",
+      "site:pdf effet de test +vidéo",
+      "effet de test NOT pdf"
+    ],
+    "answer": 1,
+    "explanation": "Les guillemets \"...\" cherchent l'expression exacte, filetype:pdf cible les fichiers PDF, site: limite à un site, et le signe moins (-vidéo) exclut un mot."
+  },
+  {
+    "id": 54,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Comment vérifie-t-on si une image ou une vidéo en ligne est truquée ou générée par IA ?",
+    "options": [
+      "En comptant les doigts et en cherchant les défauts visuels",
+      "Par son origine : qui l'a publiée, où apparaît-elle ailleurs (recherche d'image inversée et lecture latérale)",
+      "À l'instinct, car les humains détectent facilement les trucages",
+      "En demandant à une IA si elle l'a créée"
+    ],
+    "answer": 1,
+    "explanation": "Diel et al. (2024) montrent que les humains n'ont que 55,5 % de bonnes réponses à l'œil nu (le hasard est à 50 %), et les défauts disparaissent vite. On vérifie donc toujours l'origine."
+  },
+  {
+    "id": 55,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Que montre l'étude de Bastani et al. (2025) sur une IA qui donne directement les réponses aux exercices ?",
+    "options": [
+      "Les élèves réussissent mieux à l'entraînement (+48 %) ET à l'examen (+20 %)",
+      "Les élèves réussissent mieux à l'entraînement (+48 %), mais font MOINS bien à l'examen sans IA (-17 % par rapport au groupe sans IA)",
+      "Elle n'a aucun effet ni à l'entraînement ni à l'examen",
+      "Elle est aussi efficace qu'une IA qui guide avec des indices"
+    ],
+    "answer": 1,
+    "explanation": "Une IA qui répond à votre place fait réussir l'exercice (+48 %) mais chuter à l'examen (-17 %). Une IA qui guide sans donner la réponse (Kestin et al., 2025) évite ce piège."
+  },
+  {
+    "id": 56,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Quels sont les quatre blocs d'une demande (prompt) efficace qui fait de l'IA un examinateur ?",
+    "options": [
+      "Sujet, longueur, style, langue",
+      "Contexte (passage du cours), Rôle (examinateur), Règles (une question à la fois, sans réponse), Bilan (ce qu'il faut revoir)",
+      "Question, réponse, résumé, carte mentale",
+      "Titre, introduction, développement, conclusion"
+    ],
+    "answer": 1,
+    "explanation": "Les 4 blocs sont : 1. Contexte (coller son cours), 2. Rôle (« Tu es mon examinateur »), 3. Règles (une question à la fois, pas de réponse), 4. Bilan après quelques questions."
+  },
+  {
+    "id": 57,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Lorsqu'on vérifie une correction de l'IA dans son cours et qu'elle contient une information absente du cours, comment la code-t-on ?",
+    "options": [
+      "✓ (Confirmé — on l'apprend tout de suite)",
+      "✗ (Contredit — le cours fait foi)",
+      "? (Absent — on ne l'apprend pas, on le note pour l'enseignant)",
+      "On fait confiance au ton assuré de l'IA"
+    ],
+    "answer": 2,
+    "explanation": "L'IA produit du plausible, pas du vérifié (Kalai et al., 2025 ; Frieder et al., 2023). On code chaque correction : ✓ (confirmé par le cours), ✗ (contredit → le cours fait foi), ? (absent → on ne l'apprend pas, on le note pour l'enseignant)."
+  },
+  {
+    "id": 58,
+    "session": "S8",
+    "sessionTitle": "Séance 8 : Réviser à plusieurs, résoudre ses blocages",
+    "q": "Quel phénomène Latané et al. (1979) ont-ils mis en évidence dans le travail de groupe, et comment le réduit-on (Karau et Williams, 1993) ?",
+    "options": [
+      "En groupe on fournit plus d'effort naturellement ; il faut des groupes de 10 personnes",
+      "En groupe chacun fournit moins d'effort quand personne ne voit sa part ; on le réduit avec un petit groupe (2 à 4) et une part visible de chacun",
+      "Le travail en groupe est toujours inutile",
+      "Il suffit de lire le cours à voix haute à tour de rôle"
+    ],
+    "answer": 1,
+    "explanation": "C'est le risque de paresse sociale (Latané et al., 1979). Pour l'éviter : petit groupe (2 à 4, max 1 h 30), préparation individuelle préalable (carte + 3 questions) afin que la part de chacun se voie."
+  },
+  {
+    "id": 59,
+    "session": "S8",
+    "sessionTitle": "Séance 8 : Réviser à plusieurs, résoudre ses blocages",
+    "q": "Dans un groupe de révision, qu'est-ce qui fait véritablement apprendre (Webb, 1989 ; Nestojko et al., 2014) ?",
+    "options": [
+      "Recevoir directement la bonne réponse de son camarade",
+      "Se préparer à expliquer et expliquer en détail sans ses notes",
+      "Écouter passivement le meilleur étudiant du groupe lire son cours",
+      "Poser uniquement des questions de dates ou de listes"
+    ],
+    "answer": 1,
+    "explanation": "Se préparer à expliquer organise mieux la mémoire (Nestojko et al., 2014), et celui qui explique en détail apprend beaucoup plus que celui qui reçoit juste la réponse (Webb, 1989)."
+  },
+  {
+    "id": 60,
+    "session": "S8",
+    "sessionTitle": "Séance 8 : Réviser à plusieurs, résoudre ses blocages",
+    "q": "Quelles sont les quatre étapes de la résolution d'un problème méthodologique (d'après Pólya, 1945) ?",
+    "options": [
+      "S'inquiéter → Changer d'agenda → Demander à l'IA → Recommencer",
+      "1. Comprendre (partir des faits) → 2. Chercher la cause (pourquoi jusqu'à un geste à changer) → 3. Choisir (comparer 2 méthodes du cours) → 4. Vérifier (un signe observable et une date)",
+      "1. Chercher un coupable → 2. Travailler plus longtemps → 3. Relire → 4. Espérer",
+      "1. Lire → 2. Résumer → 3. Surligner → 4. Réviser la veille"
+    ],
+    "answer": 1,
+    "explanation": "On part des faits (pas d'interprétations), on cherche la cause jusqu'à un geste modifiable (sans tomber dans « je suis nul » ou une cause vague), on compare deux méthodes du cours, puis on vérifie avec un signe observable à une date précise."
+  },
+  {
+    "id": 61,
+    "session": "S8",
+    "sessionTitle": "Séance 8 : Réviser à plusieurs, résoudre ses blocages",
+    "q": "À l'étape 4 de la résolution d'un problème, si le signe observable attendu n'est pas présent à la date fixée, que faut-il faire ?",
+    "options": [
+      "Abandonner la méthode et en conclure qu'on n'est pas fait pour la prépa",
+      "Revenir à l'étape 2 : la cause réelle du problème était peut-être une autre",
+      "Doubler le temps de relecture sans rien changer",
+      "Acheter un nouvel agenda"
+    ],
+    "answer": 1,
+    "explanation": "Sans le signe observable à la date prévue, on retourne à l'étape 2 (Chercher la cause) pour réexaminer les faits et identifier le vrai geste à modifier."
+  },
+  {
+    "id": 62,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "Comment le module MTU définit-il précisément un étudiant « autonome » par rapport à un étudiant « efficace » ?",
+    "options": [
+      "Autonome = travailler seul sans jamais poser de questions ; Efficace = travailler plus d'heures que les autres",
+      "Autonome = savoir quoi faire, quand et comment sans attendre qu'on le demande ; Efficace = obtenir plus de résultats pour le même temps de travail",
+      "Autonome = utiliser l'IA pour ses devoirs ; Efficace = relire ses cours chaque soir",
+      "Les deux termes désignent exactement la même compétence"
+    ],
+    "answer": 1,
+    "explanation": "En séance 0, l'autonomie signifie savoir quoi faire, quand et comment par soi-même, tandis que l'efficacité consiste à obtenir davantage de résultats pour le même temps investi grâce à des méthodes qui marchent."
+  },
+  {
+    "id": 63,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "Dans l'architecture du module MTU (4 compétences clés / 4 Blocs), à quel bloc appartiennent les séances « Prendre des notes », « La carte mentale » et « Réviser et préparer un DS » ?",
+    "options": [
+      "Bloc 1 : Devenir un étudiant efficace",
+      "Bloc 2 : Traiter l'information du cours (C2 : Traiter et structurer l'information)",
+      "Bloc 3 : Lire, s'informer, apprendre avec l'IA",
+      "Bloc 4 : Coopérer, résoudre, communiquer"
+    ],
+    "answer": 1,
+    "explanation": "Les 4 blocs sont : Bloc 1 (Devenir un étudiant efficace), Bloc 2 (Traiter l'information du cours : séances 4, 5, 6), Bloc 3 (Lire, s'informer, apprendre avec l'IA : séances 7, 8, 9), Bloc 4 (Coopérer, résoudre, communiquer : séances 10, 11, 12)."
+  },
+  {
+    "id": 64,
+    "session": "S0-S1",
+    "sessionTitle": "Séances 0 & 1 : Module MTU & Devenir élève-ingénieur",
+    "q": "En comparant le lycée et la classe préparatoire (séance 1), qu'est-ce qui change concernant les évaluations et l'aide ?",
+    "options": [
+      "Les évaluations deviennent plus fréquentes sur de petits points, et l'enseignant propose l'aide spontanément",
+      "Les DS sont plus espacés et portent sur de larges parties, et l'aide est à demander soi-même",
+      "Il n'y a plus de travail personnel à fournir en dehors des cours",
+      "L'organisation reste entièrement encadrée par les enseignants"
+    ],
+    "answer": 1,
+    "explanation": "En prépa, le travail personnel n'est plus contrôlé, les DS sont espacés sur de larges parties, l'organisation est confiée à l'étudiant et l'aide doit être demandée activement."
+  },
+  {
+    "id": 65,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Comment un expert parvient-il à retenir plus d'informations malgré la limite de 4 éléments de la mémoire de travail ?",
+    "options": [
+      "Sa mémoire de travail a une capacité génétique de 20 éléments",
+      "Il regroupe plusieurs informations liées en un seul bloc (ex. toute la formule d'intégration par parties ne compte que pour un élément)",
+      "Il évite complètement d'utiliser sa mémoire à long terme",
+      "Il relit ses cours dix fois plus vite"
+    ],
+    "answer": 1,
+    "explanation": "Le regroupement (chunking) permet d'alléger la mémoire de travail : une notion maîtrisée entière n'occupe qu'un seul des ~4 emplacements disponibles."
+  },
+  {
+    "id": 66,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Parmi les quatre raisons de l'oubli vues en séance 2, que désigne le phénomène des « interférences » ?",
+    "options": [
+      "Le fait d'avoir écouté le cours sans traiter l'information (jamais encodé)",
+      "Des informations proches qui se mélangent, comme deux formules voisines ou deux chapitres ressemblants",
+      "Le manque d'intelligence de l'étudiant",
+      "L'effacement définitif de toute trace en mémoire après une heure"
+    ],
+    "answer": 1,
+    "explanation": "Les 4 raisons de l'oubli sont : Jamais encodé, Pas retrouvé (stockage présent mais accès faible — Bjork & Bjork, 1992), Interférences (informations proches qui se mélangent) et Le temps."
+  },
+  {
+    "id": 67,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Quel résultat surprenant ont mis en évidence Deslauriers et al. (2019) à propos de l'illusion de savoir en cours actif ?",
+    "options": [
+      "En cours actif, les étudiants apprennent moins mais pensent avoir plus appris",
+      "En cours actif, les étudiants apprennent davantage mais ont l'impression d'avoir moins appris (car l'effort dérange)",
+      "Les étudiants jugent toujours parfaitement leur propre niveau de maîtrise",
+      "La relecture passive donne de meilleurs résultats et un meilleur ressenti"
+    ],
+    "answer": 1,
+    "explanation": "Le piège de l'illusion de savoir (Deslauriers et al., 2019) est qu'on a tendance à préférer la méthode qui donne le meilleur sentiment de confort, pas celle qui fait le plus apprendre."
+  },
+  {
+    "id": 68,
+    "session": "S2",
+    "sessionTitle": "Séance 2 : Comment on apprend vraiment",
+    "q": "Selon Cepeda et al. (2008) sur l'espacement des révisions (1 354 participants), quelle règle pratique faut-il retenir ?",
+    "options": [
+      "Il faut toujours réviser le jour même juste après le cours pour un examen dans un an",
+      "Plus l'examen est loin, plus l'intervalle entre deux révisions peut s'allonger (ex. réviser ~1 mois après donne +77 % de rappel à un an)",
+      "Il vaut mieux réviser tout la veille pour que le texte reste frais",
+      "L'espacement n'a aucun effet au-delà d'une semaine"
+    ],
+    "answer": 1,
+    "explanation": "Cepeda et al. (2008) montrent que réviser environ un mois après le premier apprentissage donne 77 % de rappel en plus à un an que réviser le jour même. L'intervalle s'adapte à l'échéance."
+  },
+  {
+    "id": 69,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Dans la construction de sa semaine type (séance 3), quelle part du temps libre est-il conseillé de garder en « marge » non planifiée ?",
+    "options": [
+      "Aucune marge : chaque minute doit être remplie pour être efficace",
+      "Environ un tiers du temps libre (plus au moins une demi-journée sans travail)",
+      "Seulement 5 minutes par jour",
+      "On place le sommeil dans la marge s'il reste du temps"
+    ],
+    "answer": 1,
+    "explanation": "On place d'abord l'incompressible (cours, sommeil, repas, trajets), puis des blocs de 25 à 50 min, une marge d'environ un tiers du temps libre et au moins une demi-journée de repos."
+  },
+  {
+    "id": 70,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Dans la matrice d'Eisenhower, comment faut-il traiter le sport et le temps en famille ?",
+    "options": [
+      "Les mettre dans « Ni urgent ni important » et les abandonner pendant le semestre",
+      "Ils comptent pour l'équilibre et doivent se planifier dans l'agenda, comme le travail",
+      "Ne les faire que si on a terminé absolument tous les TD d'avance",
+      "Les remplacer par des révisions la nuit"
+    ],
+    "answer": 1,
+    "explanation": "L'une des trois leçons du classement Eisenhower est l'équilibre : le sport et la famille comptent et se planifient au même titre que le travail."
+  },
+  {
+    "id": 71,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "Que révèle la méta-analyse d'Aeon et al. (2021) sur les effets réels de la gestion du temps ?",
+    "options": [
+      "Bien gérer son temps garantit automatiquement 18/20 dans toutes les matières",
+      "C'est modérément lié aux résultats scolaires, et encore plus fortement lié au bien-être et à la baisse du stress",
+      "Planifier augmente le stress sans améliorer les résultats",
+      "La gestion du temps ne sert qu'aux directeurs d'entreprise"
+    ],
+    "answer": 1,
+    "explanation": "Aeon et al. (2021) montrent un lien modéré avec les notes et un lien encore plus fort avec le bien-être et la diminution du stress."
+  },
+  {
+    "id": 72,
+    "session": "S3",
+    "sessionTitle": "Séance 3 : Organiser son temps",
+    "q": "D'après le cours (séance 3), quelle est la bonne réaction face à un premier mauvais résultat d'examen ?",
+    "options": [
+      "En conclure qu'on n'a pas les capacités intellectuelles pour la prépa",
+      "Comprendre qu'il dit peu de nos capacités et beaucoup de notre méthode : analyser ses erreurs, en parler à l'enseignant et ajuster son planning",
+      "Doubler les nuits blanches avant le DS suivant",
+      "Ignorer la copie pour ne pas se décourager"
+    ],
+    "answer": 1,
+    "explanation": "Un premier mauvais examen est un signal sur la méthode, pas sur vos capacités : il faut analyser ses erreurs, consulter l'enseignant et ajuster son organisation."
+  },
+  {
+    "id": 73,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Parmi les 5 façons de prendre des notes selon la forme du cours (séance 4), laquelle est la plus adaptée pour comparer ou classer des éléments selon des critères ?",
+    "options": [
+      "La méthode des phrases (une idée par ligne)",
+      "Le tableau (lignes et colonnes par critère)",
+      "La recopie mot à mot",
+      "La photo du tableau"
+    ],
+    "answer": 1,
+    "explanation": "La forme du cours guide la prise de notes : le plan (cours bien structuré), le tableau (comparer/classer), les phrases (cours rapide à réorganiser le soir), la carte (liens) et la page Cornell (cadre qui accueille les quatre autres)."
+  },
+  {
+    "id": 74,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Selon les lois de Tony Buzan (1993) regroupées en quatre gestes, comment construit-on une carte mentale ?",
+    "options": [
+      "Page verticale, une seule couleur, phrases complètes sous forme de liste numérotée",
+      "Partir du centre (page horizontale, image), un mot-clé par ligne (branches reliées), couleurs/images/flèches, et une hiérarchie (du général au détail)",
+      "Écrire un long paragraphe dans chaque bulle sans relier les branches",
+      "Commencer en haut à gauche et recopier le cours dans l'ordre"
+    ],
+    "answer": 1,
+    "explanation": "Les 4 gestes de Buzan (1993) sont : 1. Partir du centre (page à l'horizontale, ≥3 couleurs), 2. Un mot par ligne sur la branche, 3. Couleurs et images (+ flèches de lien), 4. Une hiérarchie claire."
+  },
+  {
+    "id": 75,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Que montrent les recherches sur l'efficacité de la carte mentale pour la mémoire (Shi et al., 2022 ; Gavens et al., 2020) ?",
+    "options": [
+      "Elle remplace complètement le besoin de se tester",
+      "Elle a un effet positif face à un cours classique, mais aucun gain supplémentaire quand on se teste déjà : c'est en la redessinant de mémoire qu'elle aide vraiment",
+      "Elle est prouvée totalement inutile dans toutes les situations",
+      "Elle ne fonctionne que si elle est faite sur logiciel payant"
+    ],
+    "answer": 1,
+    "explanation": "Gavens et al. (2020) montrent qu'il n'y a pas de gain si on se teste déjà ; la vraie force de la carte mentale est de la redessiner de mémoire puis de la comparer au cours."
+  },
+  {
+    "id": 76,
+    "session": "S4",
+    "sessionTitle": "Séance 4 : Prendre des notes",
+    "q": "Dans la colonne de gauche d'une page Cornell, laquelle de ces deux formulations est la meilleure question de révision ?",
+    "options": [
+      "« Procrastination ? »",
+      "« Pourquoi repousse-t-on une tâche qu'on sait importante ? »",
+      "« Date de l'étude de Steel ? »",
+      "« Page 12 ? »"
+    ],
+    "answer": 1,
+    "explanation": "La règle vue en séance 4 : une bonne question appelle une explication, pas un seul mot ou une simple date."
+  },
+  {
+    "id": 77,
+    "session": "S5",
+    "sessionTitle": "Séance 5 : Atelier — De l'idée à la carte",
+    "q": "Quelle technique de génération d'idées consiste à réfléchir seul en silence, puis à faire un tour de table sans débat ?",
+    "options": [
+      "Le Brainstorming classique (Osborn, 1953)",
+      "Le Groupe nominal (Delbecq et Van de Ven, 1971)",
+      "Le Brainwriting 6-3-5 (Rohrbach, 1969)",
+      "La méthode Pomodoro (Cirillo)"
+    ],
+    "answer": 1,
+    "explanation": "Le Groupe nominal (Delbecq & Van de Ven, 1971) combine réflexion individuelle en silence puis mise en commun par tour de table sans débat avant la phase de sélection."
+  },
+  {
+    "id": 78,
+    "session": "S5",
+    "sessionTitle": "Séance 5 : Atelier — De l'idée à la carte",
+    "q": "Parmi les trois outils de la séance 5 (page Cornell, carte mentale, génération d'idées), lequel choisir en priorité pour un cours magistral de Mécanique du point au débit rapide ?",
+    "options": [
+      "La génération d'idées en groupe",
+      "La page Cornell (prise de notes rapide à droite avec signaux/symboles, complétée le soir)",
+      "Une carte mentale en 4 couleurs recopiée mot à mot pendant le cours",
+      "Un brainstorming oral avec son voisin"
+    ],
+    "answer": 1,
+    "explanation": "Séance 5 (« Prendre du recul ») : la page Cornell est adaptée au cours magistral rapide ; la génération d'idées sert à trouver un sujet/plan en groupe ; la carte mentale (de mémoire) sert à réviser pour un DS."
+  },
+  {
+    "id": 79,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Que contient un « carnet d'erreurs » efficace (séance 6) ?",
+    "options": [
+      "Uniquement les mauvaises notes obtenues depuis le début de l'année",
+      "Chaque erreur rencontrée, sa cause précise et la bonne méthode pour ne plus la refaire",
+      "La recopie intégrale des énoncés d'exercices réussis",
+      "Les erreurs commises par les camarades"
+    ],
+    "answer": 1,
+    "explanation": "Le carnet d'erreurs consigne l'erreur, sa cause et la bonne méthode, et se relit/retravaille avant l'examen."
+  },
+  {
+    "id": 80,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Dans la grille de correction de la carte mentale à l'examen (sur 8 pts), quel critère perd-on si l'on recopie le cours dans l'ordre sans distinguer de niveaux (général → détail) ?",
+    "options": [
+      "Critère 1 : Partir du centre",
+      "Critère 3 : Couleurs et images",
+      "Critère 4 : Une hiérarchie (branches principales épaisses, au moins trois niveaux)",
+      "Critère 7 : Liens"
+    ],
+    "answer": 2,
+    "explanation": "Recopier le cours sous forme de « liste » sans niveaux fait perdre le critère 4 (Une hiérarchie). Des phrases entières pénalisent le critère 2 ; une seule couleur pénalise le critère 3 ; des notions fausses/vides pénalisent les critères 5 et 6."
+  },
+  {
+    "id": 81,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "À l'examen, quelle est la différence entre les consignes « Calculer » et « Montrer » ?",
+    "options": [
+      "« Calculer » demande seulement le chiffre final sans étapes ; « Montrer » demande un schéma",
+      "« Calculer » attend un résultat avec les étapes du calcul ; « Montrer » attend une preuve où le résultat est déjà donné et chaque étape est justifiée",
+      "Les deux verbes demandent exactement la même chose",
+      "« Montrer » signifie utiliser le résultat précédent sans justification"
+    ],
+    "answer": 1,
+    "explanation": "En séance 6 : Calculer = résultat + étapes (le résultat seul rapporte peu) ; Montrer = preuve complète d'un résultat donné ; Justifier = donner la raison (définition, propriété, théorème) ; En déduire = utiliser le résultat précédent."
+  },
+  {
+    "id": 82,
+    "session": "S6",
+    "sessionTitle": "Séance 6 : Réviser un examen",
+    "q": "Pour un examen de 1 h 30 (90 min) noté sur 20 points, en appliquant la méthode du barème (10 min de relecture gardées d'abord), combien de temps allouer à un exercice de 6 points ?",
+    "options": [
+      "10 minutes",
+      "24 minutes (80 min ÷ 20 pts = 4 min/pt, donc 4 × 6 = 24 min)",
+      "45 minutes",
+      "60 minutes"
+    ],
+    "answer": 1,
+    "explanation": "On retire d'abord les 10 minutes de relecture : 90 - 10 = 80 min pour 20 points, soit 4 min par point, donc 24 minutes pour 6 points (exemple calculé en séance 8)."
+  },
+  {
+    "id": 83,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Quels sont les trois modes de lecture selon son but vus en séance 7 ?",
+    "options": [
+      "Lire vite, lire lentement, lire à voix haute",
+      "Survoler (2 min : titres, gras, schémas), Chercher (sommaire, Ctrl+F) et Comprendre (paragraphe par paragraphe, crayon en main)",
+      "Surligner, résumer et recopier",
+      "Scanner, traduire et mémoriser"
+    ],
+    "answer": 1,
+    "explanation": "On adapte sa lecture à son objectif : survoler pour la vue d'ensemble, chercher pour une info précise (sans tout relire), comprendre pour les révisions."
+  },
+  {
+    "id": 84,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Quelle est la principale limite de la grille CRAAP (Blakeslee, 2004) par rapport à la méthode SIFT (Caulfield, 2019) ?",
+    "options": [
+      "CRAAP est trop rapide à utiliser",
+      "CRAAP cherche les réponses sur la page elle-même (ex. dans « À propos » écrit par le site), alors que SIFT sort de la page pour enquêter sur la source",
+      "CRAAP ne fonctionne que sur Wikipédia",
+      "SIFT interdit d'ouvrir un nouvel onglet"
+    ],
+    "answer": 1,
+    "explanation": "« CRAAP regarde la page, SIFT en sort » : un site trompeur peut très bien se présenter comme sérieux dans sa propre page « À propos », d'où l'importance de la lecture latérale (SIFT)."
+  },
+  {
+    "id": 85,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Pourquoi une IA générative peut-elle affirmer une erreur avec un ton parfaitement assuré (Kalai et al., 2025 ; Frieder et al., 2023) ?",
+    "options": [
+      "Parce qu'elle vérifie toujours ses réponses dans vos cours avant de répondre",
+      "Parce qu'elle produit du texte plausible (et devine plutôt que dire « je ne sais pas », comme à un QCU sans point négatif), pas du savoir vérifié",
+      "Uniquement lorsqu'on lui pose une question en français",
+      "Parce qu'elle réussit 99 % des problèmes de physique universitaire"
+    ],
+    "answer": 1,
+    "explanation": "L'IA produit du plausible, pas du vérifié (Xu et al., 2025 : 49,8 % de réussite pour le meilleur de 31 modèles en physique de licence). Son ton assuré ne prouve rien : on vérifie toujours avec le cours."
+  },
+  {
+    "id": 86,
+    "session": "S7",
+    "sessionTitle": "Séance 7 : S'informer et apprendre avec discernement",
+    "q": "Selon la règle « Toute aide se dit » (séance 7), que doit contenir une déclaration transparente d'utilisation de l'IA dans un travail ?",
+    "options": [
+      "Rien, car l'usage de l'IA reste privé",
+      "Une phrase précisant l'outil utilisé, la tâche précise confiée et comment on a vérifié le résultat",
+      "Uniquement le nom du site web visité",
+      "Le copier-coller de toute la conversation sans vérification"
+    ],
+    "answer": 1,
+    "explanation": "Une déclaration tient en une phrase : « J'ai utilisé [outil] pour [tâche précise] ; j'ai vérifié [comment] ». Et en examen, l'IA est interdite sauf autorisation explicite."
+  },
+  {
+    "id": 87,
+    "session": "S8",
+    "sessionTitle": "Séance 8 : Réviser à plusieurs, résoudre ses blocages",
+    "q": "Dans la procédure en 5 étapes pour réviser à plusieurs (séance 8), comment doit-on trancher un désaccord entre deux camarades ?",
+    "options": [
+      "En votant à la majorité",
+      "En écoutant celui qui parle le plus fort",
+      "En vérifiant directement dans le support du cours",
+      "En passant à la question suivante sans vérifier"
+    ],
+    "answer": 2,
+    "explanation": "Lorsqu'on s'interroge cours fermé en groupe, tout désaccord est immédiatement tranché dans le support de cours (la référence)."
+  },
+  {
+    "id": 88,
+    "session": "S8",
+    "sessionTitle": "Séance 8 : Réviser à plusieurs, résoudre ses blocages",
+    "q": "Parmi les questions suivantes (d'après King, 1992), laquelle fait véritablement EXPLIQUER plutôt que simplement réciter ?",
+    "options": [
+      "« En quelle année a été publiée l'étude de Roediger et Karpicke ? »",
+      "« Quels sont les quatre temps de la carte mentale ? »",
+      "« Quelle différence entre une carte recopiée et une carte de mémoire, et pourquoi ? »",
+      "« Quel est le titre de la séance 6 ? »"
+    ],
+    "answer": 2,
+    "explanation": "Les six amorces de King (1992) qui obligent à expliquer sont : Pourquoi...?, Quelle différence entre... et...?, Donne un exemple de..., Que se passe-t-il quand...?, Quel lien entre... et...?, Quelle limite à...?."
+  },
+  {
+    "id": 89,
+    "session": "S8",
+    "sessionTitle": "Séance 8 : Réviser à plusieurs, résoudre ses blocages",
+    "q": "Dans la recherche de la cause d'un blocage méthodologique (étape 2, séance 8), quels sont les « trois pièges » à éviter ?",
+    "options": [
+      "Partir des faits, poser « pourquoi » et comparer deux méthodes",
+      "Chercher un coupable (« je suis nul »), formuler une cause trop vague (« je ne travaille pas assez »), ou garder une cause jamais vérifiée par un fait",
+      "Prendre des notes Cornell, dormir 8 heures et faire du sport",
+      "Utiliser une deuxième couleur sur sa carte mentale"
+    ],
+    "answer": 1,
+    "explanation": "Une bonne cause mène à un geste concret à changer (ex : « je ne me teste jamais cours fermé »), vérifié par un fait observable — pas une étiquette personnelle ni une formule vague."
+  },
+  {
+    "id": 90,
+    "session": "S8",
+    "sessionTitle": "Séance 8 : Réviser à plusieurs, résoudre ses blocages",
+    "q": "Nora fait un planning chaque dimanche mais ne le suit jamais. Selon la démarche de résolution de problème (séance 8), par quoi doit-elle commencer ?",
+    "options": [
+      "Acheter un nouvel agenda plus joli",
+      "Partir des faits observables et chercher pourquoi (la cause précise) elle ne le suit pas",
+      "Réviser deux heures de plus chaque soir",
+      "Demander à une IA de lui générer un nouveau planning complet"
+    ],
+    "answer": 1,
+    "explanation": "Avant de sauter à une solution (Pólya, 1945), il faut comprendre le problème à partir des faits et identifier la cause réelle (manque de marge ? tâches trop vagues ? distraction ?)."
+  }
+];
+
+    const SITUATIONS = [
+  {
+    "id": "sit1",
+    "title": "Cas 1 · Salma et les résumés de l'IA",
+    "sessions": "S2 · S6 · S7",
+    "text": "Salma demande à une IA de résumer chaque séance, relit ces résumés trois fois la veille de l'examen et trouve tout « évident ». Le lendemain à l'examen, elle a un trou de mémoire sur plusieurs notions pourtant familières.",
+    "question": "Que lui conseillez-vous ? Analysez la situation et justifiez avec deux procédures du cours.",
+    "diagnostic": "Salma délègue le travail de synthèse à l'IA (un résumé fait par l'IA reste de la lecture passive, S2/S7), concentre ses révisions la veille (révision massée au lieu d'espacée, S2/S6) et tombe dans l'illusion de savoir : reconnaître un texte familier à la relecture n'est pas savoir le restituer cours fermé (S2).",
+    "prop1": "Utiliser l'IA comme examinateur grâce à la demande en 4 blocs (Contexte : coller son passage de cours ; Rôle : « Tu es mon examinateur » ; Règles : une question à la fois, sans donner la réponse ; Bilan après 5 questions), après un premier essai cours fermé, puis vérifier chaque correction dans le cours (✓ confirmé, ✗ contredit, ? absent). Justification : une IA qui fait le travail à sa place fait chuter les résultats à l'examen sans IA (-17 %, Bastani et al., 2025 ; S7).",
+    "prop2": "Appliquer la lecture pour apprendre en 4 étapes (survoler, rédiger des questions de marge en « pourquoi/comment », cacher le texte pour répondre, ne relire que les ✗) et répartir ses révisions selon le plan J+n (J+1 rappel 10 min sans notes, J+3/J+7 exercices sans correction, J+21 carte de mémoire, annales avant l'examen). Justification : se tester et espacer sont les deux techniques à utilité élevée (Dunlosky et al., 2013 ; Roediger & Karpicke, 2006 : 61 % contre 40 % à une semaine ; S2, S7).",
+    "refs": "Séances 2, 6 et 7 · Illusion de savoir, Dunlosky et al. (2013), Roediger & Karpicke (2006 : 61 % vs 40 %), Bastani et al. (2025 : +48 % exercice / -17 % examen), demande en 4 blocs, plan J+n."
+  },
+  {
+    "id": "sit2",
+    "title": "Cas 2 · Le groupe de Yassir, Hiba et Omar",
+    "sessions": "S2 · S6 · S8",
+    "text": "Yassir, Hiba et Omar révisent le MTU chaque soir de 20 h à 23 h, en lisant le support à voix haute. Omar vient sans rien préparer et écoute. Vers 22 h, on parle des réseaux sociaux. Cours fermé, aucun ne sait décrire la carte en quatre temps. Hiba dit : « On travaille trois heures par soir, je ne comprends pas. »",
+    "question": "Analysez la situation et proposez deux changements, justifiés par le cours.",
+    "diagnostic": "Ils relisent ensemble le cours à voix haute au lieu de se tester (S2), ce qui crée une illusion de maîtrise. Omar ne prépare rien et reste passif : sa part ne se voit pas (phénomène de baisse d'effort en groupe, Latané et al., 1979 ; S8). Enfin, des séances de trois heures sans règle, sans rôles ni bilan favorisent la fatigue et la dérive vers les distractions.",
+    "prop1": "Préparer individuellement avant la rencontre (chacun sa carte de mémoire cours fermé et trois questions en « pourquoi / quelle différence ») puis expliquer chacun une séance sans ses notes. Justification : rendre la part de chacun visible dans un petit groupe réduit la baisse d'effort (Karau & Williams, 1993) et se préparer à expliquer / expliquer en détail fait apprendre bien plus que recevoir une réponse (Nestojko et al., 2014 ; Webb, 1989 ; S6, S8).",
+    "prop2": "Limiter la séance à 1 h 30 au plus avec des règles claires et trois rôles (animateur, gestion du temps, vérificateur), s'interroger à tour de rôle cours fermé en tranchant les désaccords dans le support de cours, et finir par un bilan individuel de ce qu'il reste à revoir. Justification : la pratique de récupération (se tester) surpasse nettement la relecture à moyen terme (61 % contre 40 % à une semaine, Roediger & Karpicke, 2006 ; S2, S8).",
+    "refs": "Séances 2, 6 et 8 · Latané et al. (1979), Karau & Williams (1993), Nestojko et al. (2014), Webb (1989), Roediger & Karpicke (2006 : 61 % vs 40 %), procédure de révision à plusieurs en 5 étapes."
+  },
+  {
+    "id": "sit3",
+    "title": "Cas 3 · Sara et ses cartes mentales recopiées",
+    "sessions": "S2 · S4 · S6",
+    "text": "Sara passe deux heures à construire une carte mentale très propre de son chapitre d'Analyse en gardant le polycopié ouvert sous les yeux. Elle recopie des phrases complètes sur les branches avec un seul stylo bleu, sans verbes sur les liens. Au rappel de la semaine suivante, elle ne retrouve presque rien.",
+    "question": "Diagnostiquez ses erreurs et proposez deux changements justifiés par le cours.",
+    "diagnostic": "Recopier une carte mentale cours ouvert revient à une simple relecture qui entretient l'illusion de savoir (S2, S6), et non à un test de récupération. De plus, sa carte cumule trois erreurs pénalisées par la grille d'examen : des phrases complètes (critère 2), une présentation monotone sans couleurs/images/flèches (critère 3) et l'absence de verbes sur les liens (critère 7 ; S4, S6).",
+    "prop1": "Appliquer la révision par carte mentale en quatre temps : 1. Fermer le cours et tracer de mémoire sur feuille blanche, 2. Ouvrir le cours et compléter dans une deuxième couleur, 3. Cibler en priorité les ajouts en deuxième couleur (points faibles), 4. Refaire sur feuille blanche quelques jours plus tard (plan J+n). Justification : faite de mémoire, la carte devient un test de rappel bien plus efficace que construite avec le texte sous les yeux (Karpicke & Blunt, 2011 ; Gavens et al., 2020 ; S4, S6).",
+    "prop2": "Respecter les quatre gestes de Tony Buzan et la grille d'examen sur 8 points (Forme 4 pts + Fond 4 pts) : page horizontale en partant du centre avec symbole, un seul mot-clé par ligne, une couleur par branche principale + au moins une flèche transversale, hiérarchie sur au moins 3 niveaux et un verbe sur chaque lien. Justification : structurer par mots-clés et liens verbalisés clarifie les relations entre notions et sécurise les 8 points de la grille (Buzan, 1993 ; S4, S6).",
+    "refs": "Séances 2, 4 et 6 · Karpicke & Blunt (2011), Gavens et al. (2020), Buzan (1993), carte en 4 temps, grille d'examen sur 8 pts (Forme 4 pts / Fond 4 pts)."
+  },
+  {
+    "id": "sit4",
+    "title": "Cas 4 · Nora, son planning saturé et la nuit blanche",
+    "sessions": "S3 · S8",
+    "text": "Chaque dimanche soir, Nora remplit son agenda heure par heure sans laisser aucun créneau vide, avec des tâches comme « Réviser l'Algèbre » ou « Travailler la Mécanique ». En semaine, son téléphone reste posé à côté d'elle. Dès le mardi, elle prend du retard, abandonne son planning et finit par faire une nuit blanche la veille du DS du vendredi.",
+    "question": "Analysez la situation et proposez deux changements justifiés par le cours.",
+    "diagnostic": "Nora commet l'erreur de planification : elle suppose le scénario idéal sans marge et sous-estime la durée réelle des tâches (Buehler et al., 1994 : 55,5 jours réels contre 34 prévus ; S3). Ses tâches sont trop vagues et le téléphone est à portée de main, deux déclencheurs majeurs de procrastination (Steel, 2007 ; S3). Enfin, elle sacrifie son sommeil alors qu'une nuit blanche la veille ne rattrape rien (Okano et al., 2019 ; S3).",
+    "prop1": "Construire sa semaine selon les 5 étapes du cours : lister toutes les tâches (incompressibles, sport et sommeil inclus), découper chaque tâche en étapes avant d'estimer (Kruger & Evans, 2004), réserver une marge d'environ un tiers du temps libre (plus une demi-journée de repos), bloquer un jour et une heure (Gollwitzer & Sheeran, 2006) et vérifier en fin de semaine. Protéger un sommeil régulier dans le planning (pas dans la marge), car la régularité du sommeil le mois et la semaine avant l'examen est liée à près d'un quart des écarts de notes et consolide l'apprentissage (Okano et al., 2019 ; Diekelmann & Born, 2010 ; S3).",
+    "prop2": "Appliquer les trois parades contre la procrastination et la matrice d'Eisenhower : mettre le téléphone hors de portée (pas seulement retourné), démarrer par une petite tâche précise (« refaire l'exercice 3 » plutôt que « réviser l'Algèbre ») et planifier tôt les tâches de la case « Important, pas urgent » (celle qui fait réussir). Justification : la procrastination n'est pas de la paresse mais un ensemble de facteurs sur lesquels on peut agir concrètement (Steel, 2007 ; S3).",
+    "refs": "Séances 3 et 8 · Buehler, Griffin & Ross (1994), Kruger & Evans (2004), Gollwitzer & Sheeran (2006), Steel (2007), Okano et al. (2019), Diekelmann & Born (2010), matrice d'Eisenhower."
+  },
+  {
+    "id": "sit5",
+    "title": "Cas 5 · Karim en amphi : clavier, écran ouvert et notes oubliées",
+    "sessions": "S2 · S4",
+    "text": "En cours d'Électrocinétique, Karim tape tout ce que dit l'enseignant mot à mot sur son ordinateur portable tout en gardant un onglet de messagerie ouvert. Au tableau, il recopie uniquement les équations sans noter les explications orales. Une fois le cours fini, il ferme son fichier et ne l'ouvre plus jusqu'à la veille du DS.",
+    "question": "Diagnostiquez les problèmes et proposez deux procédures du cours pour améliorer sa méthode.",
+    "diagnostic": "Karim recopie mot à mot au clavier sans sélectionner ni reformuler (noter plus n'est pas apprendre plus ; Mueller & Oppenheimer, 2014 ; S4), et il perd le « pourquoi » des démonstrations donné à l'oral. Son écran ouvert avec messagerie dégrade sa compréhension (-11 %) ainsi que celle de ses voisins qui le voient (-17 %, Sana et al., 2013 ; S4). Enfin, des notes jamais relues ne remplissent qu'une seule de leurs deux fonctions (S4).",
+    "prop1": "Fermer l'écran d'ordinateur (et éloigner le téléphone) et prendre des notes au stylo dans la colonne de droite d'une page Cornell en guettant les 4 signaux de l'enseignant (annonce, définition seule notée mot pour mot, exemple bref, insistance « ! »), en utilisant des abréviations/symboles et en notant à la fois les étapes du tableau et leurs raisons orales. Justification : le stylo et la reformulation gardent un avantage sur la compréhension (Flanigan et al., 2024 ; S4).",
+    "prop2": "Appliquer les trois temps de la page Cornell (Pauk & Owens, 2010) : le soir même (10 à 15 min), formuler dans la colonne de gauche des questions appelant une explication (« pourquoi / comment ») et un résumé de 2-3 lignes en bas ; puis avant l'examen, cacher la colonne de droite et répondre de mémoire (marquer ✓ ou ✗). Justification : relire ses notes activement en se testant double l'avantage de la prise de notes (0,42 avec relecture contre 0,21 sans, Flanigan et al., 2024 ; S2, S4).",
+    "refs": "Séances 2 et 4 · Mueller & Oppenheimer (2014), Flanigan et al. (2024 : 0,42 vs 0,21), Sana, Weston & Cepeda (2013 : -11 % / -17 %), Pauk & Owens (2010), page Cornell en 3 temps."
+  },
+  {
+    "id": "sit6",
+    "title": "Cas 6 · Amine face au web, à l'IA et à la gestion du jour J",
+    "sessions": "S6 · S7 · S8",
+    "text": "Pour éclaircir une notion difficile, Amine clique directement sur le premier blog Google sans auteur qui paraît très soigné ; ce site contredit son cours, mais Amine suit le site car il est plus récent, puis demande confirmation à une IA et la croit sur son ton assuré. Le jour du DS (1 h 30, 20 pts), il reste bloqué 35 minutes sur un exercice à 2 points et n'a plus le temps de faire l'exercice à 6 points ni de se relire.",
+    "question": "Analysez la situation et proposez deux procédures du cours justifiées.",
+    "diagnostic": "Amine juge un site à son allure sans vérifier qui l'a écrit (biais observé chez les étudiants par Wineburg & McGrew, 2017 ; S7), ne fait pas primer son cours et se fie au ton assuré de l'IA alors qu'elle produit du plausible et non du vérifié (Frieder et al., 2023 ; Kalai et al., 2025 ; S7). Le jour de l'examen, il ne répartit pas son temps selon le barème et sacrifie 6 points pour un blocage à 2 points (S6).",
+    "prop1": "Respecter l'ordre de recherche fiable (1. le support du cours, 2. l'enseignant, 3. le web) et pratiquer la lecture latérale (méthode SIFT, Caulfield, 2019) : quitter la page dans un nouvel onglet pour enquêter sur l'auteur, remonter à la source originale (ex. Google Scholar) et comparer systématiquement au cours. Justification : en cas de contradiction, le cours fait foi jusqu'à ce que l'enseignant tranche, et même les meilleurs modèles IA se trompent souvent sur des problèmes scientifiques (Xu et al., 2025 : 49,8 % en physique ; S7).",
+    "prop2": "Gérer le jour de l'examen d'après le barème et les consignes : réserver d'abord 10 minutes de relecture (reste 80 min pour 20 pts, soit 4 min par point : 8 min max pour 2 pts et 24 min pour 6 pts), passer immédiatement à l'exercice à 6 points dès qu'on bloque puis revenir à la fin, et répondre exactement au verbe de consigne (Calculer, Montrer, Justifier, En déduire). Justification : le barème évite de perdre des points accessibles par mauvais pilotage du temps (S6, S8).",
+    "refs": "Séances 6, 7 et 8 · Wineburg & McGrew (2017), SIFT (Caulfield, 2019), Kalai et al. (2025), Frieder et al. (2023), Xu et al. (2025), répartition du temps par barème (S6, S8)."
+  }
+];
+
+    const MINDMAPS = [
+  {
+    "id": "mm1",
+    "title": "Carte 1 · Comment on apprend (S2)",
+    "center": "Comment on apprend",
+    "session": "Séance 2",
+    "branches": [
+      {
+        "name": "LA MÉMOIRE",
+        "verb": "repose sur",
+        "items": [
+          "Mémoire de travail — se limite à ~4 éléments (Cowan, 2001) ; s'allège en regroupant (chunking)",
+          "Mémoire à long terme — se remplit par l'encodage ; se consulte par la récupération (le vrai problème est l'accès)"
+        ]
+      },
+      {
+        "name": "L'OUBLI",
+        "verb": "combat",
+        "items": [
+          "Quatre raisons — jamais encodé, pas retrouvé (Bjork & Bjork, 1992), interférences, le temps",
+          "Courbe de l'oubli — Ebbinghaus (1885) / Murre & Dros (2015) : vite puis lentement ; « 70 % en 24 h » jamais mesuré"
+        ]
+      },
+      {
+        "name": "L'ILLUSION DE SAVOIR",
+        "verb": "déjoue",
+        "items": [
+          "La familiarité — naît de la relecture ; se fait passer pour la maîtrise (Deslauriers et al., 2019)",
+          "L'antidote — fermer le cours et restituer (difficulté désirable, Bjork)"
+        ]
+      },
+      {
+        "name": "CE QUI MARCHE",
+        "verb": "privilégie",
+        "items": [
+          "Utilité élevée (Dunlosky, 2013) — Se tester (61 % vs 40 % à 1 sem., Roediger & Karpicke, 2006 ; ×2 avec feedback, Rowland, 2014) et Espacer (+77 % à 1 an, Cepeda, 2008)",
+          "Utilité modérée — Alterner / entrelacer les exercices (65 % vs 20 %, Rohrer & Taylor, 2007) et S'expliquer (« pourquoi ? », Bisra, 2018)"
+        ]
+      },
+      {
+        "name": "CE QUI MARCHE PEU",
+        "verb": "évite",
+        "items": [
+          "Relire, surligner, résumer — beaucoup de temps, peu de gain (84 % relisent, 11 % se testent)",
+          "Mythe des styles d'apprentissage — non confirmé (Pashler et al., 2008 ; pourtant 89 % des articles, Newton, 2015) : adapter au contenu",
+          "IA qui donne les réponses — +48 % aux exercices, -17 % à l'examen (Bastani et al., 2025)"
+        ]
+      },
+      {
+        "name": "MON PLAN J+n",
+        "verb": "s'organise avec",
+        "items": [
+          "J+1 : 10 min de rappel sans notes ; J+3 à J+7 : 2 exercices sans correction",
+          "J+21 : carte mentale de mémoire comparée au cours",
+          "Avant l'examen : annales en temps limité + reformuler les termes clés en français (Roussel, 2017)"
+        ]
+      }
+    ],
+    "crossLink": "Exemples de flèches transversales : [L'illusion de savoir] —(alimentée par)→ [Relire, surligner]  |  [Se tester] —(ralentit)→ [La courbe de l'oubli]"
+  },
+  {
+    "id": "mm2",
+    "title": "Carte 2 · Organiser son temps (S3)",
+    "center": "Organiser son temps",
+    "session": "Séance 3",
+    "branches": [
+      {
+        "name": "ERREUR DE PLANIFICATION",
+        "verb": "bute sur",
+        "items": [
+          "Scénario idéal — suppose que tout va bien, oublie les tâches passées",
+          "Mesure (Buehler et al., 1994) — 55,5 jours réels contre 34 prévus (pire scénario : 49 j), seuls 30 % à temps"
+        ]
+      },
+      {
+        "name": "PROCRASTINATION",
+        "verb": "combat",
+        "items": [
+          "Pas de la paresse — des leviers d'action (Steel, 2007)",
+          "Quatre facteurs — tâche désagréable, distraction proche, échéance lointaine, doute de réussir"
+        ]
+      },
+      {
+        "name": "SOMMEIL",
+        "verb": "protège",
+        "items": [
+          "Okano et al. (2019) — près d'un quart des écarts de notes (corrélation, pas preuve causale)",
+          "Régularité — le mois et la semaine avant l'examen comptent ; la nuit blanche ne rattrape rien ; consolide l'apprentissage (Diekelmann & Born, 2010)"
+        ]
+      },
+      {
+        "name": "PLANIFIER (5 ÉTAPES)",
+        "verb": "s'appuie sur",
+        "items": [
+          "Lister tout (incompressible, sport, famille, sommeil) → Découper en étapes (Kruger & Evans, 2004)",
+          "Réserver une marge (~1/3 du temps libre + 1/2 journée de repos) → Bloquer jour et heure (Gollwitzer & Sheeran, 2006) → Vérifier"
+        ]
+      },
+      {
+        "name": "EISENHOWER",
+        "verb": "arbitre avec",
+        "items": [
+          "Important — Urgent = FAIRE (examen lundi) ; Pas urgent = PLANIFIER (case qui fait réussir : réviser tôt)",
+          "Pas important — Urgent = LIMITER (messages) ; Pas urgent = ABANDONNER (défilement sans fin)"
+        ]
+      },
+      {
+        "name": "PASSER À L'ACTION",
+        "verb": "exige",
+        "items": [
+          "Trois parades — téléphone hors de portée, petite tâche précise d'abord, créneau fixe",
+          "Pomodoro (Cirillo) — 25 min / 5 min (Biwer, 2023 : moins de fatigue) : outil possible, pas une règle absolue",
+          "Effet global (Aeon et al., 2021) — lien modéré avec les notes, lien plus fort avec bien-être et moins de stress"
+        ]
+      }
+    ],
+    "crossLink": "Exemples de flèches transversales : [Réserver une marge 1/3] —(compense)→ [Erreur de planification]  |  [Trois parades] —(contrent)→ [Procrastination]"
+  },
+  {
+    "id": "mm3",
+    "title": "Carte 3 · Prendre des notes (S4)",
+    "center": "Prendre des notes",
+    "session": "Séance 4",
+    "branches": [
+      {
+        "name": "DEUX FONCTIONS",
+        "verb": "remplit",
+        "items": [
+          "En écrivant (pendant) — choisir, reformuler, organiser",
+          "En relisant (après) — se tester, compléter (jamais relues = ne servent qu'une fois)"
+        ]
+      },
+      {
+        "name": "CLAVIER OU STYLO",
+        "verb": "se fait au",
+        "items": [
+          "Mueller & Oppenheimer (2014) — clavier = plus de mots / mot à mot ; limite Urry et al. (2021)",
+          "Flanigan et al. (2024, 24 études) — petit avantage du stylo ; relecture double l'effet (0,42 avec vs 0,21 sans) ; l'essentiel est de reformuler"
+        ]
+      },
+      {
+        "name": "L'ÉCRAN OUVERT",
+        "verb": "souffre de",
+        "items": [
+          "Sana, Weston & Cepeda (2013) — coûte -11 % à celui qui navigue et -17 % aux voisins",
+          "La règle — écran fermé, téléphone hors de portée ; au tableau, noter les étapes ET les raisons orales"
+        ]
+      },
+      {
+        "name": "REPÉRER ET ABRÉGER",
+        "verb": "commence par",
+        "items": [
+          "Quatre signaux — Annonce (1, 2, 3), Définition (seul cas mot pour mot), Exemple (« ex. »), Insistance (« ! »)",
+          "Écrire vite — symboles, abréviations, blancs laissés, vos propres mots"
+        ]
+      },
+      {
+        "name": "LA PAGE CORNELL",
+        "verb": "utilise",
+        "items": [
+          "Quatre zones (Pauk & Owens, 2010) — En-tête en haut, Notes à droite, Questions à gauche (explication, pas 1 mot), Résumé 2-3 lignes en bas",
+          "Trois temps — Pendant le cours (droite), Le soir même (gauche + bas), Avant l'examen (cacher la droite et répondre)"
+        ]
+      },
+      {
+        "name": "LA FORME DU COURS",
+        "verb": "dépend de",
+        "items": [
+          "Cinq façons — Plan, Tableau, Phrases, Carte mentale, Page Cornell",
+          "Carte mentale — 4 gestes de Buzan (1993) : centre, 1 mot/ligne, couleurs/images, hiérarchie ; utile surtout redessinée de mémoire (Gavens, 2020)"
+        ]
+      }
+    ],
+    "crossLink": "Exemples de flèches transversales : [Questions à gauche (Cornell)] —(activent)→ [Fonction en relisant : se tester]  |  [Relecture active] —(double)→ [Avantage du stylo 0,42]"
+  },
+  {
+    "id": "mm4",
+    "title": "Carte 4 · Réviser un examen (S6)",
+    "center": "Réviser un examen",
+    "session": "Séance 6",
+    "branches": [
+      {
+        "name": "LA CARTE DE MÉMOIRE",
+        "verb": "repose sur",
+        "items": [
+          "De mémoire vs Recopiée — de mémoire = test qui révèle les trous (Karpicke & Blunt, 2011) ; recopiée = relecture / illusion",
+          "Quatre temps — 1. Fermer (feuille blanche), 2. Vérifier (2e couleur), 3. Cibler (points faibles), 4. Refaire (plan J+n)"
+        ]
+      },
+      {
+        "name": "LA SYNTHÈSE",
+        "verb": "s'élargit par",
+        "items": [
+          "Relier deux chapitres — tracer une flèche transversale entre notions",
+          "Résumer vs Synthétiser — résumer = 1 texte ; synthétiser = comparer plusieurs sources par idées communes (connecteurs, S5)"
+        ]
+      },
+      {
+        "name": "LES AUTRES OUTILS",
+        "verb": "se complète par",
+        "items": [
+          "Cartes Q/R — papier ou Anki, boîte de Leitner (1972) : les ratées reviennent plus souvent",
+          "Banque de questions (Cornell) · Carnet d'erreurs (erreur, cause, bonne méthode) · Formulaire de mémoire",
+          "Sujets et quiz — en temps limité, correction après"
+        ]
+      },
+      {
+        "name": "LA GRILLE (8 PTS)",
+        "verb": "se note avec",
+        "items": [
+          "Forme (4 pts, Buzan 1993) — centre (1), 1 mot/ligne (1), couleurs/images (1), hiérarchie ≥3 niveaux (1)",
+          "Fond (4 pts) — exactitude (1,5), couverture (1,5), liens avec verbe + ≥1 flèche (1) ; éviter phrases, liste, monotone, fausse"
+        ]
+      },
+      {
+        "name": "LE CALENDRIER",
+        "verb": "s'organise par",
+        "items": [
+          "25 jours — trois passages par module (cartes de mémoire → exercices alternés sans correction → cartes refaites)",
+          "Derniers jours — sujets d'annales en temps limité et protéger le sommeil (pas de nuit blanche)"
+        ]
+      },
+      {
+        "name": "LE JOUR DE L'EXAMEN",
+        "verb": "se gère par",
+        "items": [
+          "Consignes — Calculer (étapes), Montrer (preuve complète), Justifier (définition/théorème), En déduire (résultat précédent)",
+          "Barème — garder 10 min de relecture, calculer min/pt, ne pas bloquer sur 2 pts quand 6 pts attendent",
+          "Inquiétudes — écrire 10 min avant libère la mémoire de travail (Ramirez & Beilock, 2011 ; limite Myers et al., 2021)"
+        ]
+      }
+    ],
+    "crossLink": "Exemples de flèches transversales : [Carte de mémoire] —(évaluée par)→ [La grille sur 8 pts]  |  [Carnet d'erreurs] —(cible)→ [2e couleur de la carte]"
+  },
+  {
+    "id": "mm5",
+    "title": "Carte 5 · Discernement, IA & Groupe (S7-S8)",
+    "center": "Discernement & Groupe",
+    "session": "Séances 7 & 8",
+    "branches": [
+      {
+        "name": "LIRE POUR APPRENDRE",
+        "verb": "commence par",
+        "items": [
+          "Lecture rapide (Rayner, 2016) — mouvements yeux < 10 % : applis font baisser la compréhension ; survoler ≠ comprendre",
+          "Trois buts — Survoler (2 min), Chercher (Ctrl+F), Comprendre (crayon en main)",
+          "Quatre étapes — Survoler → Questions de marge (pourquoi/comment) → Cacher & répondre → Ne relire que les ✗"
+        ]
+      },
+      {
+        "name": "S'INFORMER & VÉRIFIER",
+        "verb": "exige de",
+        "items": [
+          "Ordre de recherche — 1. Support du cours → 2. Enseignant → 3. Web (comparé au cours, qui fait foi)",
+          "Lecture latérale (Wineburg & McGrew, 2017) — quitter la page pour vérifier l'auteur ; SIFT (Caulfield, 2019) dépasse CRAAP",
+          "Requête & Médias — opérateurs (\"...\", filetype:pdf, site:, -) ; images/vidéos vérifiées par l'origine (55,5 % à l'œil nu, Diel, 2024)"
+        ]
+      },
+      {
+        "name": "APPRENDRE AVEC L'IA",
+        "verb": "encadre",
+        "items": [
+          "Risques — réponses directes = -17 % à l'examen (Bastani, 2025) ; plausible ≠ vérifié (Kalai, 2025 ; 49,8 % physique, Xu, 2025)",
+          "Demande en 4 blocs — Contexte (cours) + Rôle (examinateur) + Règles (1 question, pas de réponse) + Bilan",
+          "Vérifier & Déclarer — coder ✓ (confirmé), ✗ (contredit), ? (absent) ; déclarer outil + tâche + vérification"
+        ]
+      },
+      {
+        "name": "TRAVAILLER À PLUSIEURS",
+        "verb": "mobilise",
+        "items": [
+          "Risque & Parade — baisse d'effort en groupe (Latané, 1979) réduite par petit groupe 2-4, 1 h 30 max et part visible (Karau & Williams, 1993)",
+          "Ce qui fait apprendre — se préparer à expliquer et expliquer sans notes (Nestojko, 2014 ; Webb, 1989) + amorces de King (1992)",
+          "Cinq étapes — Former → Préparer seul (carte + 3 Q) → Expliquer → S'interroger (désaccord tranché dans le cours) → Bilan"
+        ]
+      },
+      {
+        "name": "RÉSOUDRE UN BLOCAGE",
+        "verb": "applique",
+        "items": [
+          "Quatre étapes (Pólya, 1945) — 1. Comprendre (faits ≠ interprétations) → 2. Chercher la cause (pourquoi → geste à changer)",
+          "3. Choisir (comparer 2 méthodes du cours) → 4. Vérifier (signe observable + date ; sinon retour étape 2)",
+          "Trois pièges — coupable (« je suis nul »), cause vague, cause non vérifiée par un fait"
+        ]
+      }
+    ],
+    "crossLink": "Exemples de flèches transversales : [Désaccord en groupe] —(se tranche dans)→ [Support du cours qui fait foi]  |  [Questions de marge (S7)] —(servent à)→ [S'interroger à plusieurs (S8)]"
+  }
+];
+
+    const SESSIONS = [
+      { id: "S0-S1", label: "S0 & S1 · Module & Élève-ingénieur" },
+      { id: "S2", label: "S2 · Comment on apprend vraiment" },
+      { id: "S3", label: "S3 · Organiser son temps" },
+      { id: "S4", label: "S4 · Prendre des notes" },
+      { id: "S5", label: "S5 · De l'idée à la carte" },
+      { id: "S6", label: "S6 · Réviser un examen" },
+      { id: "S7", label: "S7 · S'informer & IA" },
+      { id: "S8", label: "S8 · Groupe & Résolution" }
+    ];
+
+    const STORAGE_KEY = "mtu_eniad_progress_v1";
+    const SIT_STORAGE_KEY = "mtu_eniad_situations_v1";
+    const MM_STORAGE_KEY = "mtu_eniad_mindmaps_v1";
+
+    let progress = loadStorage(STORAGE_KEY, { mastered: [], errors: [] });
+    let sitData = loadStorage(SIT_STORAGE_KEY, {});
+    let mmData = loadStorage(MM_STORAGE_KEY, {});
+
+    let state = {
+      mode: "all",
+      examMode: false,
+      list: [],
+      index: 0,
+      answers: [],
+      answeredCurrent: false,
+      timerId: null,
+      secondsLeft: 900
+    };
+
+    let sitState = { currentIdx: 0, timerId: null, running: false, secondsLeft: 24 * 60 };
+    let mmState = { currentIdx: 0, timerId: null, running: false, secondsLeft: 32 * 60, drawMode: "canvas" };
+
+    /* --- CANVAS STATE --- */
+    const canvas = document.getElementById("mmCanvas");
+    const ctx = canvas.getContext("2d");
+    let drawTool = "penThick";
+    let drawColor = "#0f1e5a";
+    let isDrawing = false;
+    let startX = 0, startY = 0;
+    let snapshotBeforeStroke = null;
+    let undoStack = [];
+    let pendingTextCoords = null;
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return fallback;
+    }
+
+    function saveStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatPts(n) {
+      return String(Math.round(n * 100) / 100).replace(".", ",");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️ Clair" : "🌙 Sombre";
+      try { localStorage.setItem("mtu_theme", isDark ? "dark" : "light"); } catch (e) {}
+    }
+
+    function initTheme() {
+      try {
+        if (localStorage.getItem("mtu_theme") === "dark") {
+          document.body.classList.add("dark");
+          document.getElementById("themeBtn").textContent = "☀️ Clair";
+        }
+      } catch (e) {}
+    }
+
+    function getSitScore(sitId) {
+      const entry = sitData[sitId];
+      if (!entry || !entry.rubric) return null;
+      const r = entry.rubric;
+      if (r.diag === undefined || r.p1 === undefined || r.p2 === undefined || r.ref === undefined) return null;
+      return r.diag + r.p1 + r.p2 + r.ref;
+    }
+
+    function getMmScore(mmId) {
+      const entry = mmData[mmId];
+      if (!entry || !entry.rubric) return null;
+      const r = entry.rubric;
+      const keys = ["c1", "c2", "c3", "c4", "c5", "c6", "c7"];
+      if (keys.some(k => r[k] === undefined)) return null;
+      return keys.reduce((acc, k) => acc + r[k], 0);
+    }
+
+    function renderHome() {
+      document.getElementById("statTotal").textContent = QUESTIONS.length;
+      document.getElementById("statMastered").textContent = progress.mastered.length;
+      document.getElementById("statErrors").textContent = progress.errors.length;
+      document.getElementById("errBtnCount").textContent = progress.errors.length;
+
+      const sitCount = SITUATIONS.filter(s => getSitScore(s.id) !== null).length;
+      document.getElementById("statSituations").textContent = `${sitCount} / ${SITUATIONS.length}`;
+
+      const mmCount = MINDMAPS.filter(m => getMmScore(m.id) !== null).length;
+      document.getElementById("statMindMaps").textContent = `${mmCount} / ${MINDMAPS.length}`;
+
+      const grid = document.getElementById("sessionsGrid");
+      grid.innerHTML = "";
+      SESSIONS.forEach(s => {
+        const count = QUESTIONS.filter(q => q.session === s.id).length;
+        const btn = document.createElement("button");
+        btn.className = "session-btn";
+        btn.onclick = () => startQuiz(s.id, false);
+        btn.innerHTML = `<span>${s.label}</span><span class="pill">${count} Q</span>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function showView(id) {
+      ["homeView", "quizView", "resultView", "situationsView", "mindmapView"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stopAllTimers() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+      pauseSitTimer();
+      pauseMmTimer();
+    }
+
+    function goHome() {
+      stopAllTimers();
+      renderHome();
+      showView("homeView");
+    }
+
+    function resetProgress() {
+      if (!confirm("Effacer toute ta progression (QCU, carnet d'erreurs, situations et MindMaps) ?")) return;
+      progress = { mastered: [], errors: [] };
+      sitData = {};
+      mmData = {};
+      saveStorage(STORAGE_KEY, progress);
+      saveStorage(SIT_STORAGE_KEY, sitData);
+      saveStorage(MM_STORAGE_KEY, mmData);
+      renderHome();
+    }
+
+    /* ================= QCM ENGINE ================= */
+    function startQuiz(mode, examMode) {
+      stopAllTimers();
+      let pool = [];
+      if (mode === "all") pool = shuffle(QUESTIONS);
+      else if (mode === "exam") pool = shuffle(QUESTIONS).slice(0, 20);
+      else if (mode === "errors") {
+        pool = shuffle(QUESTIONS.filter(q => progress.errors.includes(q.id)));
+        if (pool.length === 0) {
+          alert("Ton carnet d'erreurs est vide ! Bravo, lance une révision ou un examen blanc.");
+          return;
+        }
+      } else {
+        pool = shuffle(QUESTIONS.filter(q => q.session === mode));
+      }
+
+      state = { mode, examMode, list: pool, index: 0, answers: [], answeredCurrent: false, timerId: null, secondsLeft: 15 * 60 };
+      const timerBox = document.getElementById("timerBox");
+      if (examMode) {
+        timerBox.classList.remove("hidden");
+        updateTimerText();
+        state.timerId = setInterval(() => {
+          state.secondsLeft--;
+          updateTimerText();
+          if (state.secondsLeft <= 0) { clearInterval(state.timerId); state.timerId = null; finishQuiz(); }
+        }, 1000);
+      } else {
+        timerBox.classList.add("hidden");
+      }
+
+      showView("quizView");
+      renderQuestion();
+    }
+
+    function retryCurrent() { startQuiz(state.mode, state.examMode); }
+
+    function updateTimerText() {
+      const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+      const s = String(state.secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timerBox").textContent = `⏱️ ${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const q = state.list[state.index];
+      state.answeredCurrent = false;
+      document.getElementById("quizBadge").textContent = q.sessionTitle;
+      document.getElementById("quizCounter").textContent = `Question ${state.index + 1} / ${state.list.length}`;
+      document.getElementById("progressBar").style.width = `${(state.index / state.list.length) * 100}%`;
+      document.getElementById("questionText").textContent = q.q;
+
+      const listEl = document.getElementById("optionsList");
+      listEl.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+        btn.onclick = () => selectOption(idx);
+        listEl.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.classList.add("hidden");
+      fb.classList.remove("wrong");
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.disabled = true;
+      nextBtn.textContent = state.index === state.list.length - 1 ? "Voir les résultats →" : "Question suivante →";
+    }
+
+    function selectOption(chosenIdx) {
+      const q = state.list[state.index];
+      const buttons = document.querySelectorAll("#optionsList .option-btn");
+
+      if (state.examMode) {
+        buttons.forEach((b, i) => b.classList.toggle("selected", i === chosenIdx));
+        state.answers[state.index] = { q, chosenIdx, isCorrect: chosenIdx === q.answer };
+        document.getElementById("nextBtn").disabled = false;
+        return;
+      }
+
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      const isCorrect = chosenIdx === q.answer;
+      state.answers[state.index] = { q, chosenIdx, isCorrect };
+      updateQuestionProgress(q.id, isCorrect);
+
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add("correct");
+        else if (i === chosenIdx && !isCorrect) b.classList.add("wrong");
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.classList.remove("hidden");
+      fb.classList.toggle("wrong", !isCorrect);
+      document.getElementById("feedbackTitle").textContent = isCorrect ? "✅ Bonne réponse !" : "❌ Pas tout à fait (ajouté au carnet d'erreurs)";
+      document.getElementById("feedbackText").textContent = q.explanation;
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function updateQuestionProgress(id, isCorrect) {
+      if (isCorrect) {
+        if (!progress.mastered.includes(id)) progress.mastered.push(id);
+        progress.errors = progress.errors.filter(e => e !== id);
+      } else {
+        if (!progress.errors.includes(id)) progress.errors.push(id);
+        progress.mastered = progress.mastered.filter(m => m !== id);
+      }
+      saveStorage(STORAGE_KEY, progress);
+    }
+
+    function nextQuestion() {
+      if (state.index < state.list.length - 1) { state.index++; renderQuestion(); }
+      else finishQuiz();
+    }
+
+    function finishQuiz() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+      document.getElementById("progressBar").style.width = "100%";
+
+      if (state.examMode) {
+        state.list.forEach((q, i) => {
+          if (!state.answers[i]) state.answers[i] = { q, chosenIdx: -1, isCorrect: false };
+          updateQuestionProgress(q.id, state.answers[i].isCorrect);
+        });
+      }
+
+      const total = state.list.length;
+      const correctCount = state.answers.filter(a => a && a.isCorrect).length;
+      const pct = Math.round((correctCount / total) * 100);
+      const note20 = ((correctCount / total) * 20).toFixed(1).replace(".0", "");
+
+      document.getElementById("scoreMain").textContent = `${note20} / 20`;
+      document.getElementById("scorePct").textContent = `${correctCount}/${total} (${pct}%)`;
+      let msg = "Continue à t'entraîner : revoir ses erreurs est le meilleur moyen de progresser !";
+      if (pct >= 85) msg = "Excellent ! Tu maîtrises très bien les concepts du cours MTU.";
+      else if (pct >= 65) msg = "Bon niveau ! Cible maintenant les quelques points manquants dans ton carnet d'erreurs.";
+      document.getElementById("resultSub").textContent = msg;
+
+      const reviewEl = document.getElementById("reviewList");
+      reviewEl.innerHTML = "";
+      state.answers.forEach((a, i) => {
+        const div = document.createElement("div");
+        div.className = `review-item ${a.isCorrect ? "ok" : "ko"}`;
+        const userAns = a.chosenIdx >= 0 ? a.q.options[a.chosenIdx] : "Aucune réponse";
+        const goodAns = a.q.options[a.q.answer];
+        div.innerHTML = `
+          <div class="review-q">${i + 1}. ${a.q.q}</div>
+          <div class="review-meta"><strong>Ta réponse :</strong> ${userAns} ${a.isCorrect ? "✅" : "❌"}</div>
+          ${!a.isCorrect ? `<div class="review-meta"><strong>Bonne réponse :</strong> ${goodAns}</div>` : ""}
+          <div class="review-meta" style="margin-top:6px;">💡 ${a.q.explanation}</div>
+        `;
+        reviewEl.appendChild(div);
+      });
+      showView("resultView");
+    }
+
+    /* ================= SITUATIONS ENGINE ================= */
+    function pauseSitTimer() {
+      if (sitState.timerId) { clearInterval(sitState.timerId); sitState.timerId = null; }
+      sitState.running = false;
+      const btn = document.getElementById("sitTimerToggleBtn");
+      if (btn) btn.textContent = "▶ Démarrer";
+    }
+
+    function openSituations(idx) {
+      stopAllTimers();
+      sitState.currentIdx = idx;
+      resetSitTimer();
+      renderSituationsTabs();
+      renderCurrentSituation();
+      showView("situationsView");
+    }
+
+    function renderSituationsTabs() {
+      const tabsEl = document.getElementById("sitTabs");
+      tabsEl.innerHTML = "";
+      SITUATIONS.forEach((s, i) => {
+        const sc = getSitScore(s.id);
+        const btn = document.createElement("button");
+        btn.className = `sit-tab ${i === sitState.currentIdx ? "active" : ""}`;
+        btn.onclick = () => {
+          sitState.currentIdx = i;
+          resetSitTimer();
+          renderSituationsTabs();
+          renderCurrentSituation();
+        };
+        const pillHtml = sc !== null ? `<span class="pill pill-green">${formatPts(sc)}/6</span>` : `<span class="pill">6 pts</span>`;
+        btn.innerHTML = `<span>${s.title}</span>${pillHtml}`;
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCurrentSituation() {
+      const s = SITUATIONS[sitState.currentIdx];
+      document.getElementById("sitSessionsBadge").textContent = s.sessions;
+      document.getElementById("sitStory").textContent = s.text;
+      document.getElementById("sitQuestion").textContent = s.question;
+
+      const saved = sitData[s.id] || {};
+      document.getElementById("inpDiag").value = saved.diag || "";
+      document.getElementById("inpProp1").value = saved.p1 || "";
+      document.getElementById("inpProp2").value = saved.p2 || "";
+      document.getElementById("inpRefs").value = saved.refs || "";
+
+      document.getElementById("modDiag").textContent = s.diagnostic;
+      document.getElementById("modProp1").textContent = s.prop1;
+      document.getElementById("modProp2").textContent = s.prop2;
+      document.getElementById("modRefs").textContent = s.refs;
+
+      document.getElementById("sitModelArea").classList.add("hidden");
+      document.getElementById("toggleModelBtn").textContent = "👁 Voir le corrigé modèle & m'auto-évaluer";
+      renderSitRubricUI();
+    }
+
+    function saveSitDraft() {
+      const s = SITUATIONS[sitState.currentIdx];
+      if (!sitData[s.id]) sitData[s.id] = {};
+      sitData[s.id].diag = document.getElementById("inpDiag").value;
+      sitData[s.id].p1 = document.getElementById("inpProp1").value;
+      sitData[s.id].p2 = document.getElementById("inpProp2").value;
+      sitData[s.id].refs = document.getElementById("inpRefs").value;
+      saveStorage(SIT_STORAGE_KEY, sitData);
+    }
+
+    function clearSitDraft() {
+      if (!confirm("Effacer ton brouillon pour ce cas ?")) return;
+      const s = SITUATIONS[sitState.currentIdx];
+      if (sitData[s.id]) {
+        sitData[s.id].diag = ""; sitData[s.id].p1 = ""; sitData[s.id].p2 = ""; sitData[s.id].refs = "";
+        saveStorage(SIT_STORAGE_KEY, sitData);
+      }
+      ["inpDiag", "inpProp1", "inpProp2", "inpRefs"].forEach(id => document.getElementById(id).value = "");
+    }
+
+    function toggleModelAnswer() {
+      const box = document.getElementById("sitModelArea");
+      const hidden = box.classList.toggle("hidden");
+      document.getElementById("toggleModelBtn").textContent = hidden
+        ? "👁 Voir le corrigé modèle & m'auto-évaluer"
+        : "🙈 Masquer le corrigé modèle";
+      if (!hidden) { pauseSitTimer(); box.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    }
+
+    function setSitRubric(key, val) {
+      const s = SITUATIONS[sitState.currentIdx];
+      if (!sitData[s.id]) sitData[s.id] = {};
+      if (!sitData[s.id].rubric) sitData[s.id].rubric = {};
+      sitData[s.id].rubric[key] = val;
+      saveStorage(SIT_STORAGE_KEY, sitData);
+      renderSitRubricUI();
+      renderSituationsTabs();
+    }
+
+    function renderSitRubricUI() {
+      const s = SITUATIONS[sitState.currentIdx];
+      const r = (sitData[s.id] && sitData[s.id].rubric) ? sitData[s.id].rubric : {};
+      document.querySelectorAll("[data-sit-key]").forEach(group => {
+        const key = group.getAttribute("data-sit-key");
+        group.querySelectorAll(".score-chip").forEach(chip => {
+          const m = chip.getAttribute("onclick").match(/,\s*([0-9.]+)\)/);
+          const chipVal = m ? parseFloat(m[1]) : null;
+          chip.classList.toggle("active", r[key] === chipVal);
+        });
+      });
+
+      const total = getSitScore(s.id);
+      const totalEl = document.getElementById("sitScoreTotal");
+      if (total !== null) totalEl.textContent = `${formatPts(total)} / 6 pts`;
+      else {
+        const keys = ["diag", "p1", "p2", "ref"];
+        const partial = keys.reduce((acc, k) => acc + (r[k] !== undefined ? r[k] : 0), 0);
+        const countSet = keys.filter(k => r[k] !== undefined).length;
+        totalEl.textContent = countSet > 0 ? `${formatPts(partial)} / 6 (${countSet}/4 critères)` : "Coche les 4 critères";
+      }
+    }
+
+    function updateSitTimerDisplay() {
+      const m = String(Math.floor(sitState.secondsLeft / 60)).padStart(2, "0");
+      const s = String(sitState.secondsLeft % 60).padStart(2, "0");
+      document.getElementById("sitTimerDisplay").textContent = `⏱️ ${m}:${s}`;
+    }
+
+    function toggleSitTimer() {
+      if (sitState.running) pauseSitTimer();
+      else {
+        if (sitState.secondsLeft <= 0) sitState.secondsLeft = 24 * 60;
+        sitState.running = true;
+        document.getElementById("sitTimerToggleBtn").textContent = "⏸ Pause";
+        sitState.timerId = setInterval(() => {
+          sitState.secondsLeft--;
+          updateSitTimerDisplay();
+          if (sitState.secondsLeft <= 0) { pauseSitTimer(); alert("⏱️ Les 24 minutes sont écoulées ! Compare maintenant ta réponse au corrigé modèle."); }
+        }, 1000);
+      }
+    }
+
+    function resetSitTimer() { pauseSitTimer(); sitState.secondsLeft = 24 * 60; updateSitTimerDisplay(); }
+    function toggleMemo() { document.getElementById("memoPanel").classList.toggle("hidden"); }
+
+    /* ================= MINDMAP ENGINE ================= */
+    function pauseMmTimer() {
+      if (mmState.timerId) { clearInterval(mmState.timerId); mmState.timerId = null; }
+      mmState.running = false;
+      const btn = document.getElementById("mmTimerToggleBtn");
+      if (btn) btn.textContent = "▶ Démarrer";
+    }
+
+    function openMindMap(idx) {
+      stopAllTimers();
+      mmState.currentIdx = idx;
+      resetMmTimer();
+      renderMmTabs();
+      renderCurrentMindMap();
+      showView("mindmapView");
+    }
+
+    function renderMmTabs() {
+      const tabsEl = document.getElementById("mmTabs");
+      tabsEl.innerHTML = "";
+      MINDMAPS.forEach((m, i) => {
+        const sc = getMmScore(m.id);
+        const btn = document.createElement("button");
+        btn.className = `sit-tab ${i === mmState.currentIdx ? "active" : ""}`;
+        btn.onclick = () => {
+          saveCurrentCanvasToStorage();
+          mmState.currentIdx = i;
+          resetMmTimer();
+          renderMmTabs();
+          renderCurrentMindMap();
+        };
+        const pillHtml = sc !== null ? `<span class="pill pill-green">${formatPts(sc)}/8</span>` : `<span class="pill">8 pts</span>`;
+        btn.innerHTML = `<span>${m.title}</span>${pillHtml}`;
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCurrentMindMap() {
+      const m = MINDMAPS[mmState.currentIdx];
+      document.getElementById("mmSessionBadge").textContent = m.session;
+      document.getElementById("mmCenterLabel").textContent = m.center;
+      document.getElementById("mmPaperCenter").textContent = m.center;
+
+      const grid = document.getElementById("mmBranchesGrid");
+      grid.innerHTML = "";
+      const colors = ["#0f1e5a", "#f28c28", "#16a34a", "#be123c", "#0d9488", "#7c3aed"];
+      m.branches.forEach((b, i) => {
+        const div = document.createElement("div");
+        div.className = "mm-branch-card";
+        div.style.borderTopColor = colors[i % colors.length];
+        div.innerHTML = `
+          <span class="b-verb">lien : « ${b.verb} »</span>
+          <h4>${b.name}</h4>
+          <ul>${b.items.map(it => `<li>${it}</li>`).join("")}</ul>
+        `;
+        grid.appendChild(div);
+      });
+      document.getElementById("mmCrossLink").textContent = m.crossLink;
+
+      document.getElementById("mmModelArea").classList.add("hidden");
+      document.getElementById("toggleMmModelBtn").textContent = "👁 Vérifier avec le corrigé & noter sur 8 pts";
+      cancelCanvasText();
+      loadCanvasForCurrentTopic();
+      renderMmRubricUI();
+    }
+
+    function setMmDrawMode(mode) {
+      mmState.drawMode = mode;
+      document.getElementById("modeCanvasBtn").classList.toggle("active", mode === "canvas");
+      document.getElementById("modePaperBtn").classList.toggle("active", mode === "paper");
+      document.getElementById("mmCanvasArea").classList.toggle("hidden", mode !== "canvas");
+      document.getElementById("mmPaperArea").classList.toggle("hidden", mode !== "paper");
+    }
+
+    function togglePitfalls() { document.getElementById("pitfallsPanel").classList.toggle("hidden"); }
+
+    function toggleMmModel() {
+      const box = document.getElementById("mmModelArea");
+      const hidden = box.classList.toggle("hidden");
+      document.getElementById("toggleMmModelBtn").textContent = hidden
+        ? "👁 Vérifier avec le corrigé & noter sur 8 pts"
+        : "🙈 Masquer le corrigé";
+      if (!hidden) { pauseMmTimer(); box.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    }
+
+    function setMmRubric(key, val) {
+      const m = MINDMAPS[mmState.currentIdx];
+      if (!mmData[m.id]) mmData[m.id] = {};
+      if (!mmData[m.id].rubric) mmData[m.id].rubric = {};
+      mmData[m.id].rubric[key] = val;
+      saveStorage(MM_STORAGE_KEY, mmData);
+      renderMmRubricUI();
+      renderMmTabs();
+    }
+
+    function renderMmRubricUI() {
+      const m = MINDMAPS[mmState.currentIdx];
+      const r = (mmData[m.id] && mmData[m.id].rubric) ? mmData[m.id].rubric : {};
+      document.querySelectorAll("[data-mm-key]").forEach(group => {
+        const key = group.getAttribute("data-mm-key");
+        group.querySelectorAll(".score-chip").forEach(chip => {
+          const match = chip.getAttribute("onclick").match(/,\s*([0-9.]+)\)/);
+          const chipVal = match ? parseFloat(match[1]) : null;
+          chip.classList.toggle("active", r[key] === chipVal);
+        });
+      });
+
+      const formeKeys = ["c1", "c2", "c3", "c4"];
+      const fondKeys = ["c5", "c6", "c7"];
+      const formeSum = formeKeys.reduce((a, k) => a + (r[k] !== undefined ? r[k] : 0), 0);
+      const fondSum = fondKeys.reduce((a, k) => a + (r[k] !== undefined ? r[k] : 0), 0);
+      const formeSet = formeKeys.filter(k => r[k] !== undefined).length;
+      const fondSet = fondKeys.filter(k => r[k] !== undefined).length;
+
+      document.getElementById("mmSubTotals").textContent =
+        `Forme : ${formeSet > 0 ? formatPts(formeSum) : "-"}/4 · Fond : ${fondSet > 0 ? formatPts(fondSum) : "-"}/4`;
+
+      const total = getMmScore(m.id);
+      const totalEl = document.getElementById("mmScoreTotal");
+      if (total !== null) totalEl.textContent = `${formatPts(total)} / 8 pts`;
+      else {
+        const countSet = formeSet + fondSet;
+        totalEl.textContent = countSet > 0 ? `${formatPts(formeSum + fondSum)} / 8 (${countSet}/7 critères)` : "Coche les 7 critères";
+      }
+    }
+
+    function updateMmTimerDisplay() {
+      const m = String(Math.floor(mmState.secondsLeft / 60)).padStart(2, "0");
+      const s = String(mmState.secondsLeft % 60).padStart(2, "0");
+      document.getElementById("mmTimerDisplay").textContent = `⏱️ ${m}:${s}`;
+    }
+
+    function toggleMmTimer() {
+      if (mmState.running) pauseMmTimer();
+      else {
+        if (mmState.secondsLeft <= 0) mmState.secondsLeft = 32 * 60;
+        mmState.running = true;
+        document.getElementById("mmTimerToggleBtn").textContent = "⏸ Pause";
+        mmState.timerId = setInterval(() => {
+          mmState.secondsLeft--;
+          updateMmTimerDisplay();
+          if (mmState.secondsLeft <= 0) { pauseMmTimer(); alert("⏱️ Les 32 minutes sont écoulées ! Vérifie ta carte mentale avec le corrigé et note-la sur 8 points."); }
+        }, 1000);
+      }
+    }
+
+    function resetMmTimer() { pauseMmTimer(); mmState.secondsLeft = 32 * 60; updateMmTimerDisplay(); }
+
+    /* ================= INTERACTIVE CANVAS ================= */
+    function initBlankCanvas(stampCenter) {
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // Light dot grid to help keep branches neat
+      ctx.fillStyle = "#e6ebf5";
+      for (let x = 30; x < canvas.width; x += 30) {
+        for (let y = 30; y < canvas.height; y += 30) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+      if (stampCenter) drawCenterBox(MINDMAPS[mmState.currentIdx].center);
+    }
+
+    function drawCenterBox(label) {
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      ctx.save();
+      ctx.font = "bold 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      const textW = ctx.measureText(label).width;
+      const w = Math.max(210, textW + 52);
+      const h = 64;
+      const x = cx - w / 2;
+      const y = cy - h / 2;
+
+      ctx.fillStyle = "#0f1e5a";
+      ctx.strokeStyle = "#f28c28";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, cx, cy);
+      ctx.restore();
+    }
+
+    function pushUndo() {
+      try {
+        undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+        if (undoStack.length > 25) undoStack.shift();
+      } catch (e) {}
+    }
+
+    function undoCanvas() {
+      if (undoStack.length === 0) return;
+      const prev = undoStack.pop();
+      ctx.putImageData(prev, 0, 0);
+      saveCurrentCanvasToStorage();
+    }
+
+    function stampCenterTopic() {
+      pushUndo();
+      drawCenterBox(MINDMAPS[mmState.currentIdx].center);
+      saveCurrentCanvasToStorage();
+    }
+
+    function clearCanvasConfirm() {
+      if (!confirm("Effacer le tableau blanc pour ce sujet ?")) return;
+      pushUndo();
+      initBlankCanvas(true);
+      saveCurrentCanvasToStorage();
+    }
+
+    function saveCurrentCanvasToStorage() {
+      const m = MINDMAPS[mmState.currentIdx];
+      if (!mmData[m.id]) mmData[m.id] = {};
+      try {
+        mmData[m.id].image = canvas.toDataURL("image/png");
+        saveStorage(MM_STORAGE_KEY, mmData);
+      } catch (e) {}
+    }
+
+    function loadCanvasForCurrentTopic() {
+      undoStack = [];
+      const m = MINDMAPS[mmState.currentIdx];
+      const savedImg = mmData[m.id] && mmData[m.id].image;
+      if (savedImg) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        };
+        img.src = savedImg;
+      } else {
+        initBlankCanvas(true);
+      }
+    }
+
+    function downloadCanvas() {
+      const m = MINDMAPS[mmState.currentIdx];
+      const a = document.createElement("a");
+      a.download = `mindmap-${m.id}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    }
+
+    function setTool(t) {
+      drawTool = t;
+      cancelCanvasText();
+      ["toolPenThick", "toolPenThin", "toolArrow", "toolText", "toolEraser"].forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
+      const map = { penThick: "toolPenThick", penThin: "toolPenThin", arrow: "toolArrow", text: "toolText", eraser: "toolEraser" };
+      document.getElementById(map[t]).classList.add("active");
+
+      const hints = {
+        penThick: "💡 Mode <strong>Branche</strong> : trace tes branches principales épaisses depuis le centre (1 couleur par branche).",
+        penThin: "💡 Mode <strong>Détail</strong> : ajoute les sous-branches (niveaux 2 et 3) ou dessine des petits symboles.",
+        arrow: "💡 Mode <strong>Flèche</strong> : clique et glisse d'une branche à une autre pour tracer une flèche transversale (Critère 7).",
+        text: "💡 Mode <strong>Mot-clé</strong> : clique à l'endroit voulu sur la feuille pour poser un mot-clé ou un verbe sur un lien.",
+        eraser: "💡 Mode <strong>Gomme</strong> : passe sur les zones à effacer."
+      };
+      document.getElementById("canvasHint").innerHTML = hints[t];
+      canvas.style.cursor = t === "text" ? "text" : "crosshair";
+    }
+
+    function setColor(c) {
+      drawColor = c;
+      document.querySelectorAll(".color-dot").forEach(d => {
+        d.classList.toggle("active", d.getAttribute("data-color") === c);
+      });
+      if (drawTool === "eraser") setTool("penThick");
+    }
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY,
+        relX: e.clientX - rect.left,
+        relY: e.clientY - rect.top
+      };
+    }
+
+    function drawArrowOnCanvas(x1, y1, x2, y2, color) {
+      const headLen = 18;
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = "round";
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function openTextPopover(coords) {
+      pendingTextCoords = { x: coords.x, y: coords.y };
+      const pop = document.getElementById("textPopover");
+      const wrap = document.getElementById("canvasWrap");
+      const left = Math.min(Math.max(8, coords.relX), Math.max(8, wrap.clientWidth - 265));
+      const top = Math.min(Math.max(8, coords.relY - 22), Math.max(8, wrap.clientHeight - 54));
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+      pop.classList.remove("hidden");
+      const inp = document.getElementById("mmTextInput");
+      inp.value = "";
+      setTimeout(() => inp.focus(), 10);
+    }
+
+    function commitCanvasText() {
+      const txt = document.getElementById("mmTextInput").value.trim();
+      if (txt && pendingTextCoords) {
+        pushUndo();
+        ctx.save();
+        ctx.font = "bold 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        const tw = ctx.measureText(txt).width;
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.fillRect(pendingTextCoords.x - 4, pendingTextCoords.y - 20, tw + 8, 26);
+        ctx.fillStyle = drawColor;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(txt, pendingTextCoords.x, pendingTextCoords.y);
+        ctx.restore();
+        saveCurrentCanvasToStorage();
+      }
+      cancelCanvasText();
+    }
+
+    function cancelCanvasText() {
+      pendingTextCoords = null;
+      const pop = document.getElementById("textPopover");
+      if (pop) pop.classList.add("hidden");
+    }
+
+    document.getElementById("mmTextInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); commitCanvasText(); }
+      else if (e.key === "Escape") cancelCanvasText();
+    });
+
+    canvas.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      const coords = getCanvasCoords(e);
+      if (drawTool === "text") {
+        openTextPopover(coords);
+        return;
+      }
+      cancelCanvasText();
+      canvas.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      startX = coords.x;
+      startY = coords.y;
+      pushUndo();
+
+      if (drawTool === "arrow") {
+        snapshotBeforeStroke = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = drawTool === "eraser" ? "#ffffff" : drawColor;
+        ctx.lineWidth = drawTool === "eraser" ? 26 : (drawTool === "penThick" ? 7 : 3);
+        ctx.lineTo(startX + 0.1, startY + 0.1);
+        ctx.stroke();
+      }
+    });
+
+    canvas.addEventListener("pointermove", e => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const coords = getCanvasCoords(e);
+      if (drawTool === "arrow") {
+        ctx.putImageData(snapshotBeforeStroke, 0, 0);
+        drawArrowOnCanvas(startX, startY, coords.x, coords.y, drawColor);
+      } else {
+        ctx.lineTo(coords.x, coords.y);
+        ctx.stroke();
+      }
+    });
+
+    function finishStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (drawTool !== "arrow") ctx.restore();
+      snapshotBeforeStroke = null;
+      saveCurrentCanvasToStorage();
+    }
+
+    canvas.addEventListener("pointerup", finishStroke);
+    canvas.addEventListener("pointercancel", finishStroke);
+
+    initTheme();
+    renderHome();
+  </script>
+</body>
+</html>
